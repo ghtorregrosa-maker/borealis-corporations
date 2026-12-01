@@ -75,7 +75,8 @@
     setLink("#quote-link", contact.quoteUrl);
     setLink("#contact-quote", contact.quoteUrl);
     setLink("#loadout-link", contact.loadoutUrl);
-    const email = typeof contact.email === "string" && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact.email) ? contact.email : "";\n    if (email) $("#email-link").href = "mailto:" + email;
+    const email = typeof contact.email === "string" && contact.email.includes("@") ? contact.email : "";
+    if (email) $("#email-link").href = "mailto:" + email;
     setLink("#whatsapp-link", contact.whatsapp);
     setLink("#instagram-link", contact.instagram);
     setLink("#privacy-link", data.privacyUrl);
