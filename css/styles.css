@@ -446,3 +446,19 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .stellar-orbit, .stellar-ship { animation: none !important; will-change: auto; }
 }
+
+
+/* Canales de contacto: presentación alineada con Render */
+.contact-list--channels { margin-top: 2rem; }
+.contact-list--channels li { padding: 0; }
+.contact-channel {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1rem 0; color: var(--ink);
+  text-decoration: none; font-weight: 600;
+}
+.contact-channel-label { text-decoration: underline; text-underline-offset: 4px; }
+.contact-channel-action { color: var(--accent); font-size: 1.15rem; transition: transform .15s ease; }
+.contact-channel:hover .contact-channel-action { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) {
+  .contact-channel-action { transition: none; }
+}
