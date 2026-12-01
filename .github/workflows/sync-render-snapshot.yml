@@ -1,0 +1,56 @@
+name: Sync Render public content snapshot
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-content-snapshot
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch and validate public content
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 5 --max-time 40 \
+            https://borealis-corporation.onrender.com/api/public-site \
+            --output /tmp/site-content.v1.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const data = JSON.parse(fs.readFileSync('/tmp/site-content.v1.json', 'utf8'));
+          if (data.schemaVersion !== 1) throw new Error('Unsupported content schema');
+          for (const key of ['brand','contact','services','technology','apps','websites','music','stellar']) {
+            if (data[key] === undefined || data[key] === null) throw new Error('Missing public field: ' + key);
+          }
+          if (!Array.isArray(data.services) || !Array.isArray(data.apps) || !Array.isArray(data.websites)) {
+            throw new Error('Invalid public content collections');
+          }
+          const serialized = JSON.stringify(data);
+          if (/proyecto-confidencial|ADMIN_TOKEN|RESEND_API_KEY|SUPABASE.*KEY/i.test(serialized)) {
+            throw new Error('Private or secret marker found in public content');
+          }
+          NODE
+          cp /tmp/site-content.v1.json content/site-content.v1.json
+      - name: Commit snapshot when content changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- content/site-content.v1.json; then
+            echo "Public content unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/site-content.v1.json
+          git commit -m "chore: refresh public content snapshot from Render"
+          git push origin HEAD:main
