@@ -1,469 +1,157 @@
-/* Borealis Corporations — comportamiento del sitio */
 (() => {
-  'use strict';
-
-  const cfg = window.SITE_CONFIG || {};
-  const projects = window.SERVICES || [];
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Un servicio es contratable solo si su status es "available". Los que están
-     "in_development" se muestran, pero sin promesa: sin botón de consulta y con
-     un aviso explícito en el detalle. */
-  const isAvailable = p => p.status !== 'in_development';
-
-  const store = {
-    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* sin almacenamiento */ } }
-  };
-
-  /* ---------- Datos de contacto desde config.js ---------- */
-  $$('[data-cfg]').forEach(el => {
-    const value = cfg[el.dataset.cfg];
-    if (value) el.textContent = value;
-  });
-
-  const hrefs = {
-    email: cfg.email ? 'mailto:' + cfg.email : '',
-    phone: cfg.phone ? 'tel:+' + cfg.phone : '',
-    whatsapp: cfg.whatsapp
-      ? 'https://wa.me/' + cfg.whatsapp + (cfg.whatsappMessage ? '?text=' + encodeURIComponent(cfg.whatsappMessage) : '')
-      : '',
-    linkedin: cfg.linkedin || '',
-    instagram: cfg.instagram || ''
-  };
-  $$('[data-link]').forEach(a => {
-    const href = hrefs[a.dataset.link];
-    if (href) a.setAttribute('href', href);
-    else a.hidden = true;
-  });
-
-  $('#year').textContent = new Date().getFullYear();
-
-  /* ---------- Tema claro / oscuro ---------- */
-  const root = document.documentElement;
-  const themeBtn = $('#theme-toggle');
-  const savedTheme = store.get('borealis-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
-
-  const isDark = () => root.dataset.theme
-    ? root.dataset.theme === 'dark'
-    : window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  function syncTheme() {
-    const dark = isDark();
-    themeBtn.setAttribute('aria-pressed', String(dark));
-    themeBtn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
-  }
-  themeBtn.addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    store.set('borealis-theme', next);
-    syncTheme();
-  });
-  syncTheme();
-
-  /* ---------- Menú móvil ---------- */
-  const nav = $('#nav');
-  const menuBtn = $('#menu-toggle');
-  function setMenu(open) {
-    nav.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  }
-  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-  /* ---------- Sección activa en el menú ---------- */
-  const navLinks = $$('.nav a[href^="#"]');
-  if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(a => {
-          if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['nosotros', 'servicios', 'ruta-estelar', 'paises', 'contacto'].forEach(id => {
-      const section = document.getElementById(id);
-      if (section) sectionObserver.observe(section);
-    });
-  }
-
-  /* ---------- Contadores ---------- */
-  // El contador de servicios muestra solo los contratables, no el total del array.
-  $$('[data-count-available]').forEach(el => {
-    el.dataset.count = String(projects.filter(isAvailable).length);
-  });
-  const counters = $$('[data-count]');
-  function runCounter(el) {
-    const target = Number(el.dataset.count) || 0;
-    if (reduceMotion) { el.textContent = target.toLocaleString('es-AR'); return; }
-    const duration = 1100;
-    const t0 = performance.now();
-    (function tick(now) {
-      const p = Math.min((now - t0) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString('es-AR');
-      if (p < 1) requestAnimationFrame(tick);
-    })(t0);
-  }
-  if ('IntersectionObserver' in window) {
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { runCounter(entry.target); obs.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(el => counterObserver.observe(el));
-  }
-
-  /* ---------- Portfolio: filtros, búsqueda y tarjetas ---------- */
-  const filtersEl = $('#filters');
-  const gridEl = $('#grid');
-  const emptyEl = $('#empty');
-  const countEl = $('#results-count');
-  const searchEl = $('#search');
-  const categories = ['Todos'].concat(Array.from(new Set(projects.map(p => p.category))));
-  const state = { category: 'Todos', query: '' };
-
-  function norm(text) {
-    return String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  }
-
-  function buildFilters() {
-    filtersEl.textContent = '';
-    categories.forEach(cat => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.textContent = cat;
-      btn.setAttribute('aria-pressed', String(cat === state.category));
-      btn.addEventListener('click', () => { state.category = cat; buildFilters(); renderGrid(); });
-      filtersEl.appendChild(btn);
-    });
-  }
-
-  function makeCard(p) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'project';
-    card.dataset.id = p.id;
-    card.setAttribute('aria-haspopup', 'dialog');
-
-    const available = isAvailable(p);
-    if (!available) card.classList.add('is-soon');
-
-    const swatch = document.createElement('div');
-    swatch.className = 'swatch';
-    swatch.style.setProperty('--h', p.hue);
-    swatch.setAttribute('aria-hidden', 'true');
-
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    const cat = document.createElement('span');
-    cat.textContent = p.category;
-    meta.append(cat);
-    if (!available) {
-      const flag = document.createElement('span');
-      flag.className = 'flag';
-      flag.textContent = 'En desarrollo';
-      meta.append(flag);
-    }
-
-    const title = document.createElement('h3');
-    title.textContent = p.name;
-    const summary = document.createElement('p');
-    summary.textContent = p.summary;
-
-    card.append(swatch, meta, title, summary);
-    card.addEventListener('click', () => openProject(p.id));
-    return card;
-  }
-
-  function renderGrid() {
-    const q = norm(state.query.trim());
-    const list = projects.filter(p => {
-      const inCategory = state.category === 'Todos' || p.category === state.category;
-      const haystack = norm([p.name, p.category, p.summary, p.tags.join(' ')].join(' '));
-      return inCategory && (!q || haystack.includes(q));
-    });
-    gridEl.textContent = '';
-    list.forEach(p => gridEl.appendChild(makeCard(p)));
-    emptyEl.hidden = list.length > 0;
-    countEl.textContent = list.length === 1 ? 'Mostrando 1 servicio' : 'Mostrando ' + list.length + ' servicios';
-  }
-
-  searchEl.addEventListener('input', () => { state.query = searchEl.value; renderGrid(); });
-  $('#reset-filters').addEventListener('click', () => {
-    state.category = 'Todos'; state.query = ''; searchEl.value = '';
-    buildFilters(); renderGrid();
-  });
-
-  buildFilters();
-  renderGrid();
-
-  /* ---------- Detalle de proyecto ---------- */
-  const dlg = $('#project-dialog');
-  const consultBtn = $('#dlg-consult');
-  const soonNote = $('#dlg-soon');
-  let currentProject = null;
-  let lastTrigger = null;
-
-  function openProject(id) {
-    const p = projects.find(item => item.id === id);
-    if (!p) return;
-    currentProject = p;
-    lastTrigger = document.activeElement;
-
-    const available = isAvailable(p);
-
-    $('#dlg-category').textContent = p.category;
-    $('#dlg-title').textContent = p.name;
-    $('#dlg-desc').textContent = p.description;
-    $('#dlg-swatch').style.setProperty('--h', p.hue);
-    soonNote.hidden = available;
-    consultBtn.hidden = !available;
-
-    const metrics = $('#dlg-metrics');
-    metrics.textContent = '';
-    p.metrics.forEach(m => {
-      const wrap = document.createElement('div');
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = m.label;
-      dd.textContent = m.value;
-      wrap.append(dt, dd);
-      metrics.appendChild(wrap);
-    });
-
-    const tags = $('#dlg-tags');
-    tags.textContent = '';
-    p.tags.forEach(t => {
-      const li = document.createElement('li');
-      li.textContent = t;
-      tags.appendChild(li);
-    });
-
-    if (typeof dlg.showModal === 'function') {
-      dlg.showModal();
-      document.body.classList.add('modal-open');
-    } else {
-      dlg.setAttribute('open', '');
-    }
-  }
-
-  function closeProject() {
-    if (typeof dlg.close === 'function') dlg.close();
-    else dlg.removeAttribute('open');
-  }
-
-  dlg.addEventListener('close', () => {
-    document.body.classList.remove('modal-open');
-    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
-  });
-  dlg.addEventListener('click', e => { if (e.target === dlg) closeProject(); });
-  $('#dlg-close').addEventListener('click', closeProject);
-  $('#dlg-close-2').addEventListener('click', closeProject);
-
-  /* ---------- Formulario de contacto ---------- */
-  const form = $('#contact-form');
-  const statusEl = $('#form-status');
-  const topicEl = $('#f-topic');
-  const messageEl = $('#f-message');
-  const privacyEl = $('#f-privacy');
-  const marketingEl = $('#f-marketing');
-  const fields = {
-    name: $('#f-name'),
-    email: $('#f-email'),
-    phone: $('#f-phone'),
-    message: messageEl
-  };
-
-  // Servicio que la persona estaba mirando cuando decidió escribir. Viaja con el
-  // lead para saber qué línea de servicio trae demanda.
-  let selectedService = null;
-
-  $('#dlg-consult').addEventListener('click', () => {
-    if (!currentProject || !isAvailable(currentProject)) return;
-    const name = currentProject.name;
-    lastTrigger = null;
-    closeProject();
-    selectedService = currentProject;
-    topicEl.value = 'Interés en un servicio';
-    if (!messageEl.value.trim()) messageEl.value = 'Hola, me interesa el servicio "' + name + '". Me gustaría recibir más información.';
-    document.getElementById('contacto').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    setTimeout(() => fields.name.focus({ preventScroll: true }), reduceMotion ? 0 : 500);
-  });
-
-  function setError(key, text) {
-    const input = fields[key];
-    const out = $('#err-' + key);
-    out.textContent = text || '';
-    if (text) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
-  }
-
-  function validate(keys) {
-    let firstBad = null;
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    keys.forEach(key => {
-      const value = fields[key].value.trim();
-      let msg = '';
-      if (key === 'name' && value.length < 2) msg = 'Escribí tu nombre.';
-      if (key === 'email' && !emailOk.test(value)) msg = 'Escribí un email válido, por ejemplo nombre@correo.com.';
-      if (key === 'phone' && value && value.replace(/\D/g, '').length < 8) msg = 'Escribí un teléfono con al menos 8 dígitos.';
-      if (key === 'message' && value.length < 10) msg = 'Escribí un mensaje de al menos 10 caracteres.';
-      setError(key, msg);
-      if (msg && !firstBad) firstBad = fields[key];
-    });
-    if (firstBad) firstBad.focus();
-    return !firstBad;
-  }
-
-  ['name', 'email', 'phone', 'message'].forEach(key => {
-    fields[key].addEventListener('input', () => { if (fields[key].getAttribute('aria-invalid')) setError(key, ''); });
-  });
-
-  // El aviso de privacidad no es un campo de texto: se valida aparte, pero
-  // reporta el error en el mismo lugar que el resto.
-  function validatePrivacy() {
-    const out = $('#err-privacy');
-    if (privacyEl.checked) {
-      out.textContent = '';
-      privacyEl.removeAttribute('aria-invalid');
-      return true;
-    }
-    out.textContent = 'Necesitamos que aceptes el aviso de privacidad para poder responderte.';
-    privacyEl.setAttribute('aria-invalid', 'true');
-    privacyEl.focus();
-    return false;
-  }
-  privacyEl.addEventListener('change', () => { if (privacyEl.checked) validatePrivacy(); });
-
-  function say(text, kind) {
-    statusEl.textContent = text;
-    statusEl.className = 'status' + (kind ? ' ' + kind : '');
-  }
-
-  // Clave opaca por envío. Si la persona reintenta, el backend no duplica el lead.
-  function idempotencyKey() {
-    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
-    return 'k-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
-  }
-
-  function composeText() {
-    const lines = [
-      'Hola, soy ' + fields.name.value.trim() + '.',
-      'Motivo: ' + topicEl.value + '.',
-      '',
-      messageEl.value.trim(),
-      '',
-      'Email: ' + fields.email.value.trim()
-    ];
-    const phone = fields.phone.value.trim();
-    if (phone) lines.push('Teléfono: ' + phone);
-    lines.push('');
-    lines.push('Acepto el aviso de privacidad para que me respondan esta consulta.');
-    if (marketingEl.checked) lines.push('Quiero recibir novedades y ofertas por email.');
-    return lines.join('\n');
-  }
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if ($('#f-site').value) return; // campo trampa para bots
-    if (!validate(['name', 'email', 'phone', 'message'])) { say('Revisá los campos marcados.', 'bad'); return; }
-    if (!validatePrivacy()) { say('Revisá los campos marcados.', 'bad'); return; }
-
-    const submitBtn = form.querySelector('[type="submit"]');
-
-    if (cfg.formEndpoint) {
-      submitBtn.disabled = true;
-      say('Enviando mensaje…');
-      // Payload de POST /v1/public/leads (contrato: contracts/public-leads.yaml).
-      // `consent` va anidado y con la privacidad separada del consentimiento de
-      // email: son dos decisiones distintas y la ley pide poder responderlas por
-      // separado. `companyWebsite` es el campo trampa: vacío para las personas.
-      const payload = {
-        name: fields.name.value.trim(),
-        email: fields.email.value.trim(),
-        phone: fields.phone.value.trim(),
-        topic: topicEl.value,
-        message: messageEl.value.trim(),
-        consent: {
-          privacyNotice: true,
-          marketingEmail: marketingEl.checked,
-          locale: navigator.language || 'es-AR'
-        },
-        companyWebsite: $('#f-site').value,
-        pageUrl: window.location.href
-      };
-      if (selectedService) {
-        payload.serviceId = selectedService.id;
-        payload.serviceStatusAtSubmit = isAvailable(selectedService) ? 'available' : 'in_development';
-      }
-      try {
-        const res = await fetch(cfg.formEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Idempotency-Key': idempotencyKey()
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        form.reset();
-        selectedService = null;
-        say('Mensaje enviado. Te respondemos dentro de un día hábil.', 'ok');
-      } catch (err) {
-        say('No pudimos enviar el mensaje. Probá de nuevo o escribinos por WhatsApp o email.', 'bad');
-      } finally {
-        submitBtn.disabled = false;
-      }
-      return;
-    }
-
-    if (!cfg.email) { say('El formulario no tiene un email configurado. Escribinos por WhatsApp.', 'bad'); return; }
-    const subject = 'Consulta desde la web: ' + topicEl.value;
-    window.location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(composeText());
-    say('Se abrió tu app de correo con el mensaje listo. Tocá enviar para completarlo.', 'ok');
-  });
-
-  $('#send-wa').addEventListener('click', () => {
-    if (!cfg.whatsapp) { say('WhatsApp no está configurado en este sitio.', 'bad'); return; }
-    if (!validate(['name', 'message'])) { say('Revisá los campos marcados.', 'bad'); return; }
-    if (!validatePrivacy()) { say('Revisá los campos marcados.', 'bad'); return; }
-    const url = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(composeText());
-    window.open(url, '_blank', 'noopener');
-    say('Se abrió WhatsApp con tu mensaje.', 'ok');
-  });
-
-  /* ---------- Copiar email ---------- */
-  const copyBtn = $('#copy-email');
-  if (!cfg.email) copyBtn.hidden = true;
-  copyBtn.addEventListener('click', async () => {
-    const text = cfg.email || '';
-    let done = false;
+  "use strict";
+  const cfg = window.BOREALIS_CONFIG || {};
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const safeUrl = (value) => {
+    if (typeof value !== "string" || !value.trim()) return "";
     try {
-      await navigator.clipboard.writeText(text);
-      done = true;
-    } catch (err) {
-      const tmp = document.createElement('textarea');
-      tmp.value = text;
-      tmp.setAttribute('readonly', '');
-      tmp.style.position = 'fixed';
-      tmp.style.opacity = '0';
-      document.body.appendChild(tmp);
-      tmp.select();
-      try { done = document.execCommand('copy'); } catch (e2) { done = false; }
-      tmp.remove();
+      const url = new URL(value, cfg.renderOrigin || location.origin);
+      return url.protocol === "https:" ? url.href : "";
+    } catch { return ""; }
+  };
+  const el = (tag, className, value) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = String(value);
+    return node;
+  };
+  const link = (href, label, className = "card-link") => {
+    const target = safeUrl(href);
+    if (!target) return null;
+    const a = el("a", className, label);
+    a.href = target;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  };
+  const statusLabel = { disponible: "Disponible", "en-desarrollo": "En desarrollo", proximamente: "Próximamente" };
+
+  function card(item, kind) {
+    const article = el("article", "ecosystem-card");
+    const top = el("div", "card-top");
+    top.append(el("span", "card-icon", item.icon || "✦"));
+    top.append(el("span", "card-status " + (item.status === "disponible" ? "is-live" : ""), statusLabel[item.status] || item.eyebrow || "BOREALIS"));
+    article.append(top, el("h3", "", item.title), el("p", "", item.description || item.summary || ""));
+    const meta = item.platforms || item.tags || item.items || [];
+    if (meta.length) {
+      const tags = el("div", "tags");
+      meta.forEach(value => tags.append(el("span", "", value)));
+      article.append(tags);
     }
-    const original = 'Copiar';
-    copyBtn.textContent = done ? 'Copiado' : 'No se pudo copiar';
-    setTimeout(() => { copyBtn.textContent = original; }, 1800);
+    if (item.release) article.append(el("p", "release", item.release));
+    if (item.status && item.status !== "disponible") article.append(el("p", "muted small", "Este producto todavía no tiene una descarga pública habilitada."));
+    const actions = el("div", "card-actions");
+    const primary = link(item.url || item.projectUrl, kind === "website" ? "Visitar sitio ↗" : "Abrir producto ↗", "card-link");
+    const download = link(item.downloadUrl, "Descargar ↗", "card-link secondary-link");
+    if (primary) actions.append(primary);
+    if (download) actions.append(download);
+    if (!actions.childElementCount) actions.append(el("span", "muted small", item.status === "disponible" ? "Acceso público próximamente" : "Próximamente"));
+    article.append(actions);
+    return article;
+  }
+
+  function render(data) {
+    if (!data || data.schemaVersion !== 1) throw new Error("Versión de contenido no compatible");
+    const brand = data.brand || {};
+    $("#brand-eyebrow").textContent = brand.eyebrow || "AI · AUTOMATION · GROWTH";
+    $("#brand-headline").textContent = brand.headline || "Tecnología que impulsa crecimiento.";
+    $("#brand-description").textContent = brand.description || "";
+    $("#stellar-description").textContent = data.stellar?.description || "";
+    $("#music-description").textContent = data.music?.description || "";
+    const tags = $("#stellar-tags");
+    tags.replaceChildren(...(data.stellar?.features || []).map(v => el("span", "", v)));
+    $("#services-grid").replaceChildren(...(data.services || []).map(item => card(item, "service")));
+    $("#technology-grid").replaceChildren(...(data.technology || []).map(item => card(item, "technology")));
+    $("#apps-grid").replaceChildren(...(data.apps || []).map(item => card(item, "app")));
+    $("#websites-grid").replaceChildren(...(data.websites || []).map(item => card(item, "website")));
+    $("#music-grid").replaceChildren(...(data.music?.tracks || []).map(item => {
+      const article = card({ ...item, status: "en-desarrollo" }, "music");
+      article.querySelector(".card-status").textContent = item.eyebrow || "AUDIO";
+      article.querySelector(".muted.small").textContent = item.status || "En preparación";
+      return article;
+    }));
+    const contact = data.contact || {};
+    const setLink = (selector, value) => { const href = safeUrl(value); if (href) $(selector).href = href; };
+    setLink("#quote-link", contact.quoteUrl);
+    setLink("#contact-quote", contact.quoteUrl);
+    setLink("#loadout-link", contact.loadoutUrl);
+    setLink("#email-link", "https://borealis-corporation.onrender.com/#contacto");
+    setLink("#whatsapp-link", contact.whatsapp);
+    setLink("#instagram-link", contact.instagram);
+    setLink("#privacy-link", data.privacyUrl);
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+  async function getContent() {
+    const local = fetch(cfg.snapshotPath || "content/site-content.v1.json", { cache: "no-cache" }).then(r => {
+      if (!r.ok) throw new Error("No se pudo cargar la copia local");
+      return r.json();
+    });
+    if (cfg.contentEndpoint) {
+      try {
+        const response = await fetch(cfg.contentEndpoint, { cache: "no-store", mode: "cors" });
+        if (!response.ok) throw new Error("Render respondió " + response.status);
+        const data = await response.json();
+        if (data.schemaVersion !== 1) throw new Error("Esquema remoto no compatible");
+        const source = data;
+        render(source);
+        $("#sync-status").textContent = "Contenido actualizado desde Render · " + new Date(source.generatedAt).toLocaleString("es-AR");
+        return;
+      } catch (error) {
+        console.warn("[Borealis] Se utiliza el snapshot local:", error.message);
+      }
+    }
+    const snapshot = await local;
+    render(snapshot);
+    $("#sync-status").textContent = "Copia pública de respaldo · " + new Date(snapshot.generatedAt).toLocaleString("es-AR");
+  }
+
+  const root = document.documentElement;
+  const themeButton = $("#theme-toggle");
+  let theme = "dark";
+  try { theme = localStorage.getItem("borealis-theme") || "dark"; } catch {}
+  root.dataset.theme = theme;
+  themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+  themeButton.addEventListener("click", () => {
+    theme = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = theme;
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+    try { localStorage.setItem("borealis-theme", theme); } catch {}
+  });
+  const menuButton = $("#menu-toggle");
+  const nav = $("#site-nav");
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    menuButton.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("open", open);
+  });
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) { nav.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); }
+  });
+
+  const canvas = $("#neural-canvas");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (ctx) {
+    let width = 0, height = 0, frame = 0;
+    const points = Array.from({ length: 38 }, (_, i) => ({ x: Math.random(), y: Math.random(), phase: i * .7, radius: 1 + Math.random() * 1.5 }));
+    const resize = () => { const rect = canvas.getBoundingClientRect(); width = canvas.width = Math.max(1, Math.floor(rect.width * devicePixelRatio)); height = canvas.height = Math.max(1, Math.floor(rect.height * devicePixelRatio)); ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); };
+    const draw = time => {
+      const w = width / devicePixelRatio, h = height / devicePixelRatio;
+      ctx.clearRect(0,0,w,h);
+      const coords = points.map(p => ({ x: p.x*w + Math.sin(time*.00025+p.phase)*12, y: p.y*h + Math.cos(time*.0002+p.phase)*12 }));
+      coords.forEach((p,i) => {
+        coords.slice(i+1).forEach(q => { const d = Math.hypot(p.x-q.x,p.y-q.y); if (d < 145) { ctx.strokeStyle = "rgba(79,222,190," + (1-d/145)*.22 + ")"; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); } });
+        ctx.fillStyle = "rgba(143,238,221,.7)"; ctx.beginPath(); ctx.arc(p.x,p.y,points[i].radius,0,Math.PI*2); ctx.fill();
+      });
+      if (!reducedMotion) frame = requestAnimationFrame(draw);
+    };
+    resize(); draw(0); if (!reducedMotion) frame = requestAnimationFrame(draw);
+    addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(frame); else if (!reducedMotion) frame = requestAnimationFrame(draw); });
+  }
+  getContent().catch(error => {
+    $("#sync-status").textContent = "No se pudo cargar el catálogo. Revisá la conexión.";
+    console.error("[Borealis] Error de contenido:", error);
   });
 })();
