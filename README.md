@@ -1,21 +1,44 @@
-# Borealis Corporation — Sitio público
+# Borealis Corporation — GitHub Pages
 
-Sitio estático HTML/CSS/JavaScript publicado con GitHub Pages. Refleja el ecosistema público de Borealis Corporation alojado en Render y conserva una presentación independiente con animación neural y Ruta Estelar.
+Sitio corporativo estático de Borealis Corporation, publicado en GitHub Pages. Render es la fuente de verdad del contenido público; GitHub conserva la identidad visual propia, la animación neural y la escena orbital de Ruta Estelar.
 
-## Arquitectura
+## URLs
 
-- **Fuente de contenido:** `https://borealis-corporation.onrender.com` (Next.js).
-- **Contrato público:** `GET /api/public-site`, versión 1, con CORS limitado al origen de GitHub Pages.
-- **Respaldo estático:** `content/site-content.v1.json`, snapshot verificado del contenido público.
-- **Frontend:** HTML, CSS y JavaScript estáticos; no requiere servidor ni build.
-- Si Render está temporalmente indisponible o el contrato remoto falla, el sitio utiliza el snapshot local.
-- El frontend solo inserta texto mediante `textContent`; no incluye credenciales ni datos privados.
+- **GitHub Pages:** https://ghtorregrosa-maker.github.io/borealis-corporations/
+- **Render (referencia):** https://borealis-corporation.onrender.com/
+- **Ruta Estelar (repositorio):** https://github.com/ghtorregrosa-maker/ruta-estelar
 
-## Sincronización
+## Arquitectura y contenido
 
-El sitio intenta cargar el contrato remoto al abrirse. El snapshot se mantiene para continuidad. Para refrescar manualmente el respaldo, exportá el contrato JSON de Render y reemplazá `content/site-content.v1.json` después de revisar que `schemaVersion` siga siendo 1.
+- Frontend estático HTML, CSS y JavaScript; no necesita servidor ni build.
+- Contrato público: `GET https://borealis-corporation.onrender.com/api/public-site`, esquema `schemaVersion: 1`.
+- El sitio intenta cargar el contrato en vivo y utiliza `content/site-content.v1.json` como respaldo si Render no responde.
+- Las tarjetas se crean con `textContent` y nodos DOM; los enlaces externos se aceptan solo por HTTPS.
+- Las secciones públicas cubren servicios, tecnología, apps, sitios publicados, proyectos, Ruta Estelar, Ecosistema Musical y contacto.
+- Proyectos: si Render no ofrece enlaces públicos verificables, se muestra esa situación sin inventar clientes o trabajos.
+- Quiénes somos y países de operación no se agregan como afirmaciones independientes mientras no estén publicados en la fuente Render.
+
+## Contacto y formularios
+
+- Correo: `borealismakeprograms@gmail.com`.
+- WhatsApp: acceso directo al chat, sin exponer el número como texto.
+- Instagram: https://www.instagram.com/borealis.corporations/
+- El formulario real permanece en Render y el botón de GitHub Pages abre el formulario oficial. Así se mantiene la validación, honeypot, limitación de solicitudes y entrega de correo del backend sin exponer credenciales ni simular envíos desde un frontend estático.
+
+## Ruta Estelar
+
+La sección mantiene tres naves SVG con órbitas, velocidades y direcciones independientes, adaptables a móvil y con soporte para `prefers-reduced-motion`. El enlace apunta al repositorio público verificado. No se publica un APK ni una versión de descarga desde esta página sin un artefacto público verificable.
+
+## Sincronización y mantenimiento
+
+- `.github/workflows/sync-render-snapshot.yml` consulta el contrato público cada seis horas y también admite ejecución manual.
+- El workflow valida el esquema, campos esenciales, colecciones y marcadores de secretos antes de actualizar el snapshot.
+- `.github/workflows/site-ci.yml` comprueba sintaxis JavaScript y ejecuta pruebas estáticas y de runtime.
+- La sincronización automática actualiza solo el JSON público; no descarga repositorios, archivos privados, bases de datos ni configuraciones de Render.
 
 ## Desarrollo y pruebas
+
+Requiere Node.js 22 o superior.
 
 ```bash
 npm ci
@@ -23,16 +46,16 @@ npm test
 npm run serve
 ```
 
-Abrí `http://localhost:8000`.
+Abrí http://localhost:8000.
 
 ## Publicación
 
-GitHub Pages se publica desde la rama `main`, carpeta raíz. Los cambios deben superar el workflow `Site CI` antes de integrarse. No se requiere build ni servicio pago.
+GitHub Pages publica desde la rama `main`, carpeta raíz. No hay paso de compilación ni servicios pagos. Los cambios de frontend se integran después de superar `Site CI`.
 
 ## Seguridad
 
-- No guardar tokens, claves API ni secretos en el repositorio.
-- El endpoint remoto solo expone contenido marcado como público por el servidor.
-- La web estática no contiene panel administrativo ni operaciones de escritura.
+- No guardar tokens, claves API, contraseñas ni variables privadas en el repositorio.
+- No se incluye `.env`, panel administrativo ni operaciones de escritura.
+- El contrato remoto contiene únicamente datos públicos.
 - Los enlaces externos usan HTTPS y `noopener noreferrer`.
 - La animación respeta `prefers-reduced-motion`.

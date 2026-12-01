@@ -1,0 +1,73 @@
+# ROADMAP — GitHub Pages / Render
+
+**Objetivo:** mantener GitHub Pages como versión estática pública del contenido y las funciones visibles de Render, sin perder la identidad visual propia.
+
+**Fuente de verdad:** https://borealis-corporation.onrender.com  
+**Contrato:** GET /api/public-site · schemaVersion 1  
+**Destino:** https://ghtorregrosa-maker.github.io/borealis-corporations/  
+**Rama:** main
+
+## Estado
+
+La sincronización remota y el fallback local están implementados. El sitio publicado ya fue inspeccionado en navegador después de corregir un error de sintaxis JavaScript que impedía el render de las tarjetas.
+
+## Fases y estado
+
+### 1. Comparación y contenido
+- [x] Comparar el contenido público de Render con las secciones de GitHub Pages.
+- [x] Sincronizar servicios, tecnología, apps, sitios publicados y Ecosistema Musical.
+- [x] Mantener un estado honesto para proyectos sin enlaces públicos verificables.
+- [x] Mantener los canales públicos de contacto.
+- [x] No inventar una sección institucional o países de operación que no figuran en Render.
+- [ ] Revisar el contenido cuando Render cambie el contrato o incorpore nuevas secciones.
+
+### 2. Experiencia y accesibilidad
+- [x] Mantener identidad visual propia de GitHub Pages.
+- [x] Mantener diseño responsive y menú móvil.
+- [x] Mantener tema claro/oscuro.
+- [x] Mantener animación neural y tres naves orbitales en Ruta Estelar.
+- [x] Respetar `prefers-reduced-motion`.
+- [x] Incorporar el detalle de armamento y habilidades publicado por Render.
+- [ ] Ejecutar comprobación visual final en 375px y escritorio tras esta integración.
+
+### 3. Contacto y formularios
+- [x] Email, WhatsApp e Instagram con enlaces públicos verificados.
+- [x] CTA de contacto conectado al formulario real de Render.
+- [x] Formulario de Render inspeccionado sin enviar mensajes reales: campos obligatorios, tipo email y honeypot.
+- [x] Backend Render valida nombre, email y mensaje, limita el tamaño de la solicitud y aplica rate limiting.
+- [x] No simular envíos ni exponer claves de Resend.
+- [ ] No se ejecutó un envío válido de prueba para evitar generar un correo real.
+
+### 4. Ruta Estelar
+- [x] Verificar el repositorio público antes de añadir el enlace.
+- [x] Enlazar https://github.com/ghtorregrosa-maker/ruta-estelar.
+- [x] Mantener tres naves, órbitas y velocidades independientes.
+- [x] No inventar enlaces de descarga o versiones de APK.
+
+### 5. Automatización y seguridad
+- [x] Contrato público Render con versión de esquema.
+- [x] Snapshot JSON local como fallback.
+- [x] GitHub Actions programado cada seis horas y manual.
+- [x] Validación del esquema y detección de marcadores sensibles.
+- [x] Pruebas estáticas y runtime con jsdom.
+- [ ] Verificar el resultado de la sincronización programada después del siguiente ciclo.
+
+### 6. Publicación
+- [x] GitHub Pages habilitado desde main / raíz.
+- [x] Publicación previa inspeccionada en navegador: 22 tarjetas, contenido Render sincronizado y enlaces de contacto correctos.
+- [ ] Repetir las verificaciones de navegador después de integrar este commit.
+- [ ] Confirmar el último SHA y el estado final de GitHub Actions.
+
+## Decisiones técnicas
+
+1. Render publica datos estructurados en `/api/public-site`; el frontend Pages intenta consumirlos directamente.
+2. El snapshot local garantiza continuidad si Render no está disponible.
+3. El formulario real se mantiene en Render. GitHub Pages solo enlaza a él; no se usa un proxy inseguro ni se simula un envío.
+4. La página no publica clientes, resultados, países de operación ni proyectos privados que no estén documentados públicamente.
+5. Ruta Estelar enlaza al repositorio del juego, pero no anuncia una descarga hasta disponer de un artefacto público verificable.
+
+## Evidencia conocida
+
+- Pruebas GitHub Actions de runtime: PASS después de corregir el salto de línea malformado en `js/main.js`.
+- Inspección del sitio publicado: 8 servicios, 5 capacidades tecnológicas, 5 apps, 2 sitios y 2 bloques musicales; sincronización confirmada desde Render.
+- Inspección del formulario Render: no se envió ningún mensaje real.

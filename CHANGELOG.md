@@ -1,0 +1,12 @@
+# Changelog — Borealis GitHub Pages
+
+## 2026-12-01
+
+- Integrado el contenido público de Render mediante el contrato versionado `/api/public-site`.
+- Corregido un salto de línea malformado en `js/main.js` que impedía ejecutar el render de tarjetas.
+- Añadidas pruebas runtime con jsdom para Render, fallback, navegación, tema y enlaces.
+- Añadida la sección Proyectos con estado vacío honesto cuando no existen enlaces públicos verificables.
+- Ampliada Ruta Estelar con Dispersor, Láser perforante, Misiles buscadores y habilidades de Pip.
+- Añadido enlace al repositorio público verificado de Ruta Estelar.
+- Aclarado que el formulario real se abre en Render; no se simula el envío desde GitHub Pages.
+- Actualizada la documentación y el checklist de publicación.

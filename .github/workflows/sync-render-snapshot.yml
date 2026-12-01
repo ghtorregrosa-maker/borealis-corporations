@@ -33,15 +33,30 @@ jobs:
           for (const key of ['brand','contact','services','technology','apps','websites','music','stellar']) {
             if (data[key] === undefined || data[key] === null) throw new Error('Missing public field: ' + key);
           }
-          if (!Array.isArray(data.services) || !Array.isArray(data.apps) || !Array.isArray(data.websites)) {
-            throw new Error('Invalid public content collections');
+          for (const key of ['services','technology','apps','websites']) {
+            if (!Array.isArray(data[key])) throw new Error('Invalid public collection: ' + key);
+          }
+          if (!Array.isArray(data.music.tracks) || !Array.isArray(data.stellar.features)) {
+            throw new Error('Invalid music or Ruta Estelar collection');
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact.email || '')) {
+            throw new Error('Invalid public contact email');
+          }
+          for (const key of ['whatsapp','instagram','quoteUrl','loadoutUrl']) {
+            if (typeof data.contact[key] !== 'string' || !data.contact[key].startsWith('https://')) {
+              throw new Error('Invalid public contact URL: ' + key);
+            }
           }
           const serialized = JSON.stringify(data);
-          if (/proyecto-confidencial|ADMIN_TOKEN|RESEND_API_KEY|SUPABASE.*KEY/i.test(serialized)) {
+          if (/(?:ADMIN_TOKEN|RESEND_API_KEY|SUPABASE_SERVICE_ROLE|service_role|private[_-]?key|access[_-]?token|password)/i.test(serialized)) {
             throw new Error('Private or secret marker found in public content');
           }
           NODE
           cp /tmp/site-content.v1.json content/site-content.v1.json
+          npm ci
+          node --check js/config.js
+          node --check js/main.js
+          npm test
       - name: Commit snapshot when content changed
         run: |
           set -euo pipefail

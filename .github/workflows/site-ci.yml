@@ -20,4 +20,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node --check js/config.js
+      - run: node --check js/main.js
       - run: npm test
