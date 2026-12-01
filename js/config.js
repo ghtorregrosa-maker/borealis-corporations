@@ -14,12 +14,12 @@
 */
 window.SITE_CONFIG = {
   name: "Borealis Corporations",
-  email: "contacto@tudominio.com",
+  email: "borealismakeprograms@gmail.com",
   phone: "5491122546644",
   phoneDisplay: "+54 9 11 2254-6644",
   whatsapp: "5491122546644",
   whatsappMessage: "Hola, quiero consultar por los servicios de Borealis Corporations.",
   linkedin: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/borealis.corporations/",
   formEndpoint: ""
 };
