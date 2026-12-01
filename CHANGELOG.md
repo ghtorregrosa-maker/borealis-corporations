@@ -14,3 +14,5 @@
 - Añadida auditoría post-deploy con Chromium/Playwright a 375×812 y 1440×900, sin dependencia de runtime.
 
 - Validación real post-deploy PASS: 375×812 y 1440×900 sin overflow; menú móvil abre/cierra; tres naves y tres armas; `prefers-reduced-motion` y cero errores JS.
+
+- Añadida comprobación runtime de las tres velocidades orbitales independientes de Ruta Estelar (22s, 16s y 12s) y del sentido inverso de la órbita central.

@@ -35,6 +35,8 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
           music: $("#music-grid").children.length,
           ships: document.querySelectorAll("#ruta-estelar .ship").length,
           weapons: document.querySelectorAll("#ruta-estelar .stellar-detail").length,
+          orbitDurations: Array.from(document.querySelectorAll("#ruta-estelar .stellar-orbit"), el => getComputedStyle(el).animationDuration),
+          orbitDirections: Array.from(document.querySelectorAll("#ruta-estelar .stellar-orbit"), el => getComputedStyle(el).animationDirection),
           syncStatus: $("#sync-status").textContent
         };
       });
@@ -48,6 +50,8 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
     assert.ok(mobile.services > 0 && mobile.apps > 0 && mobile.websites > 0 && mobile.music > 0, "public cards render on mobile");
     assert.equal(mobile.ships, 3, "three orbital ships render on mobile");
     assert.equal(mobile.weapons, 3, "three Ruta Estelar weapon cards render on mobile");
+    assert.deepEqual(mobile.orbitDurations, ["22s", "16s", "12s"], "three ships have independent orbit speeds");
+    assert.ok(mobile.orbitDirections.includes("reverse"), "middle orbit runs in reverse");
 
     const menu = page.locator("#menu-toggle");
     await menu.click();
@@ -68,6 +72,7 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
     assert.equal(desktop.menuDisplay, "none", "desktop hides mobile menu button");
     assert.equal(desktop.navDisplay, "flex", "desktop navigation is visible");
     assert.equal(desktop.ships, 3, "three orbital ships render on desktop");
+    assert.deepEqual(desktop.orbitDurations, ["22s", "16s", "12s"], "desktop retains independent orbit speeds");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     const animationName = await page.locator("#ruta-estelar .stellar-orbit").first().evaluate(el => getComputedStyle(el).animationName);
