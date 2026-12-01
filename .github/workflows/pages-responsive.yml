@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-responsive-browser
+  group: pages-responsive-browser-v2
   cancel-in-progress: true
 
 jobs:
