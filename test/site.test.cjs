@@ -31,10 +31,13 @@ check("Theme toggle and mobile navigation exist", /theme-toggle/.test(html) && /
 check("Reduced-motion preferences are respected", /prefers-reduced-motion:reduce/.test(css) && /prefers-reduced-motion/.test(js));
 check("No API keys or tokens are shipped in config", !/(api[_-]?key|secret|token)\s*:/i.test(cfg));
 check("No old agency-audit positioning remains in the page title", !/Auditoría y saneamiento de software/i.test(html));
-console.log("PASS " + checks.length + " checks");
 
 check("Projects section is honest when no public projects are verified", html.includes('id="proyectos"') && html.includes("Todavía no hay proyectos con enlaces públicos verificables"));
 check("Ruta Estelar links to its verified public repository", html.includes('id="ruta-repo-link" href="https://github.com/ghtorregrosa-maker/ruta-estelar"'));
 check("Ruta Estelar details include all three weapons and Pip skills", ["Dispersor","Láser perforante","Misiles buscadores","HABILIDADES DE PIP"].every(value => html.includes(value)));
 check("Contact form opens the real Render form instead of simulating a send", html.includes('id="contact-quote" href="https://borealis-corporation.onrender.com/#contacto"'));
 check("WhatsApp is shown as a chat link without displaying its number", html.includes('id="whatsapp-link" href="https://wa.me/5491122546644" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>'));
+
+check("Post-deploy responsive browser workflow and test are present", fs.existsSync(path.join(root, ".github/workflows/pages-responsive.yml")) && fs.existsSync(path.join(root, "test/responsive.browser.cjs")));
+
+console.log("PASS " + checks.length + " checks");

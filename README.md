@@ -29,6 +29,10 @@ Sitio corporativo estático de Borealis Corporation, publicado en GitHub Pages. 
 
 La sección mantiene tres naves SVG con órbitas, velocidades y direcciones independientes, adaptables a móvil y con soporte para `prefers-reduced-motion`. El enlace apunta al repositorio público verificado. No se publica un APK ni una versión de descarga desde esta página sin un artefacto público verificable.
 
+## Responsive browser QA
+
+Después de cada publicación de GitHub Pages, el workflow `.github/workflows/pages-responsive.yml` abre el sitio real con Chromium y prueba 375×812 y 1440×900, menú móvil, overflow horizontal, enlaces, naves, armas y `prefers-reduced-motion`. Playwright se instala temporalmente en CI; no es una dependencia de runtime ni modifica `package-lock.json`.
+
 ## Sincronización y mantenimiento
 
 - `.github/workflows/sync-render-snapshot.yml` consulta el contrato público cada seis horas y también admite ejecución manual.

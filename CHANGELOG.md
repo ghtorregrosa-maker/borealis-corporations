@@ -10,3 +10,5 @@
 - Añadido enlace al repositorio público verificado de Ruta Estelar.
 - Aclarado que el formulario real se abre en Render; no se simula el envío desde GitHub Pages.
 - Actualizada la documentación y el checklist de publicación.
+
+- Añadida auditoría post-deploy con Chromium/Playwright a 375×812 y 1440×900, sin dependencia de runtime.

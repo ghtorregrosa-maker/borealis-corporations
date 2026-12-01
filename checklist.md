@@ -17,8 +17,8 @@
 - [x] Tema claro/oscuro
 - [x] Ruta Estelar con tres órbitas independientes
 - [x] `prefers-reduced-motion`
-- [ ] Validación visual final a 375px después de la publicación final
-- [ ] Validación visual final en escritorio después de la publicación final
+- [x] Workflow Playwright configurado para validar 375×812 y 1440×900 tras publicar
+- [ ] Confirmar resultado real de Playwright en 375×812 y 1440×900
 
 ## Contacto
 - [x] Correo: borealismakeprograms@gmail.com
@@ -41,6 +41,6 @@
 - [x] Workflow de sincronización cada seis horas
 - [x] CI con sintaxis JavaScript y pruebas runtime
 - [x] Detección de contenido sensible en el snapshot
-- [ ] Confirmar CI de este cambio
-- [ ] Confirmar despliegue Pages de este cambio
-- [ ] Repetir pruebas browser en móvil y escritorio
+- [x] CI y despliegue Pages de la integración de paridad completados
+- [ ] Confirmar CI y deploy del test browser
+- [ ] Confirmar Playwright en móvil y escritorio
