@@ -184,31 +184,27 @@
         <div class="contact-info">
           <h2 id="contacto-title">Escribinos</h2>
           <p>Contanos qué necesitás y te respondemos dentro de un día hábil.</p>
-          <ul class="contact-list">
+          <ul class="contact-list contact-list--channels">
             <li>
-              <span class="label">Teléfono</span>
-              <a data-link="phone" data-cfg="phoneDisplay" href="#contacto">Llamar</a>
+              <a class="contact-channel" data-link="email" href="#contacto" aria-label="Enviar correo electrónico">
+                <span class="contact-channel-label">Correo electrónico</span>
+                <span class="contact-channel-action" aria-hidden="true">↗</span>
+              </a>
             </li>
             <li>
-              <span class="label">WhatsApp</span>
-              <a data-link="whatsapp" href="#contacto" target="_blank" rel="noopener">Abrir chat</a>
+              <a class="contact-channel" data-link="whatsapp" href="#contacto" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+                <span class="contact-channel-label">WhatsApp</span>
+                <span class="contact-channel-action" aria-hidden="true">↗</span>
+              </a>
             </li>
             <li>
-              <span class="label">Email</span>
-              <span class="email-row">
-                <a data-link="email" data-cfg="email" href="#contacto">Enviar correo</a>
-                <button id="copy-email" class="btn btn-outline btn-sm" type="button">Copiar</button>
-              </span>
-            </li>
-            <li>
-              <span class="label">Idiomas</span>
-              <span>Español, inglés y polaco</span>
-            </li>
-            <li class="social">
-              <a data-link="linkedin" href="#contacto" target="_blank" rel="noopener">LinkedIn</a>
-              <a data-link="instagram" href="#contacto" target="_blank" rel="noopener">Instagram</a>
+              <a class="contact-channel" data-link="instagram" href="#contacto" target="_blank" rel="noopener" aria-label="Abrir Instagram">
+                <span class="contact-channel-label">Instagram</span>
+                <span class="contact-channel-action" aria-hidden="true">↗</span>
+              </a>
             </li>
           </ul>
+          <button id="copy-email" class="btn btn-outline btn-sm" type="button" hidden>Copiar</button>
         </div>
 
         <form id="contact-form" class="form" novalidate>
