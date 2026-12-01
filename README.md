@@ -108,7 +108,7 @@ npm install
 npm test
 ```
 
-65 checks con jsdom sobre el render de los servicios, el diálogo, los consentimientos,
+71 checks con jsdom sobre el render de los servicios, el diálogo, los consentimientos,
 el honeypot, el payload del lead y los enlaces internos. No necesita navegador.
 
 ## Publicar en GitHub Pages

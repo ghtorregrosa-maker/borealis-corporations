@@ -246,6 +246,13 @@ const tick = () => new Promise(r => setImmediate(r));
   check("Todos los enlaces internos existen", missing.length === 0, missing.join(", "));
   check("Footer enlaza a privacidad.html", hrefs.includes("privacidad.html"));
   check("El formulario enlaza a privacidad.html", html.includes('href="privacidad.html"'));
+  check("Ruta Estelar tiene sección propia", !!w4.document.getElementById("ruta-estelar"));
+  check("Ruta Estelar aparece en el menú", hrefs.includes("#ruta-estelar"));
+  check("La escena tiene tres órbitas animadas", w4.document.querySelectorAll("#ruta-estelar .stellar-orbit").length === 3);
+  check("La escena tiene tres naves SVG", w4.document.querySelectorAll("#ruta-estelar .stellar-ship svg").length === 3);
+  check("La escena tiene descripción accesible", w4.document.querySelector("#ruta-estelar .stellar-stage").getAttribute("aria-label").includes("Tres naves espaciales"));
+  const stellarCss = fs.readFileSync(path.join(SITE, "css", "styles.css"), "utf8");
+  check("La animación respeta prefers-reduced-motion", stellarCss.includes("@media (prefers-reduced-motion: reduce)") && stellarCss.includes(".stellar-orbit, .stellar-ship"));
 
   console.log(`\n===== ${ok} PASS / ${fail} FAIL =====`);
   if (fail) { console.log("\nFALLAS:"); failures.forEach(f => console.log("  - " + f)); process.exit(1); }

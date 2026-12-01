@@ -88,7 +88,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['nosotros', 'servicios', 'paises', 'contacto'].forEach(id => {
+    ['nosotros', 'servicios', 'ruta-estelar', 'paises', 'contacto'].forEach(id => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });
