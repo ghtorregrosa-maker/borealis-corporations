@@ -4,7 +4,7 @@
   "private": true,
   "description": "Sitio portfolio estático de Borealis Corporations. Sin build.",
   "scripts": {
-    "test": "node test/site.test.cjs",
+    "test": "node test/site.test.cjs && node test/runtime.test.cjs",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {
