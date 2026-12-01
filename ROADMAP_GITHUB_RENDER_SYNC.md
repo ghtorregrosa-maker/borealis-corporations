@@ -28,7 +28,8 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 - [x] Mantener animación neural y tres naves orbitales en Ruta Estelar.
 - [x] Respetar `prefers-reduced-motion`.
 - [x] Incorporar el detalle de armamento y habilidades publicado por Render.
-- [ ] Ejecutar comprobación visual final en 375px y escritorio tras esta integración.
+- [x] Añadir comprobación automática real con Chromium a 375×812 y 1440×900 después de cada deploy.
+- [ ] Confirmar la primera ejecución del workflow responsive post-deploy.
 
 ### 3. Contacto y formularios
 - [x] Email, WhatsApp e Instagram con enlaces públicos verificados.
@@ -55,7 +56,7 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 ### 6. Publicación
 - [x] GitHub Pages habilitado desde main / raíz.
 - [x] Publicación previa inspeccionada en navegador: 22 tarjetas, contenido Render sincronizado y enlaces de contacto correctos.
-- [ ] Repetir las verificaciones de navegador después de integrar este commit.
+- [ ] Confirmar el resultado del workflow `Pages responsive browser QA` para 375×812 y 1440×900.
 - [ ] Confirmar el último SHA y el estado final de GitHub Actions.
 
 ## Decisiones técnicas
