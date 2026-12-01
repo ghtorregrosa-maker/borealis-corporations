@@ -1,0 +1,46 @@
+# Checklist — Borealis GitHub Pages
+
+## Contenido y paridad
+- [x] Inicio y presentación corporativa
+- [x] Servicios y tecnología
+- [x] Aplicaciones y disponibilidad
+- [x] Sitios publicados
+- [x] Estado honesto de proyectos sin enlaces verificables
+- [x] Ecosistema Musical
+- [x] Contacto y canales sociales
+- [x] CTA a LOADOUT
+- [ ] Añadir información institucional o países solo cuando Render los publique
+
+## Diseño y accesibilidad
+- [x] Responsive con breakpoints móvil/tablet/escritorio
+- [x] Navegación móvil y ancla de salto al contenido
+- [x] Tema claro/oscuro
+- [x] Ruta Estelar con tres órbitas independientes
+- [x] `prefers-reduced-motion`
+- [ ] Validación visual final a 375px después de la publicación final
+- [ ] Validación visual final en escritorio después de la publicación final
+
+## Contacto
+- [x] Correo: borealismakeprograms@gmail.com
+- [x] WhatsApp como enlace directo sin número visible
+- [x] Instagram: borealis.corporations
+- [x] CTA abre el formulario real alojado en Render
+- [x] Inspección del formulario sin enviar mensajes reales
+- [ ] Envío válido de prueba (requiere autorización para generar un correo real)
+
+## Ruta Estelar
+- [x] Repositorio verificado
+- [x] Enlace al repositorio público
+- [x] Tres naves y velocidades independientes
+- [x] Sistemas de armamento y habilidades de Pip según Render
+- [x] Sin enlace de descarga inventado
+
+## Automatización y QA
+- [x] API pública versionada
+- [x] Snapshot local de respaldo
+- [x] Workflow de sincronización cada seis horas
+- [x] CI con sintaxis JavaScript y pruebas runtime
+- [x] Detección de contenido sensible en el snapshot
+- [ ] Confirmar CI de este cambio
+- [ ] Confirmar despliegue Pages de este cambio
+- [ ] Repetir pruebas browser en móvil y escritorio

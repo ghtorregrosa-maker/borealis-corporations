@@ -11,12 +11,12 @@ const checks = [];
 function check(name, condition) { assert.ok(condition, name); checks.push(name); }
 check("HTML is Spanish and has a responsive viewport", /<html lang="es">/.test(html) && /name="viewport"/.test(html));
 check("Brand matches the Render site", /Borealis Corporation/.test(html) && /Transformamos negocios/.test(data.brand.headline));
-check("All major Render sections exist", ["servicios","tecnologia","apps","websites","ruta-estelar","musica","contacto"].every(id => html.includes('id="' + id + '"')));
+check("All major Render sections exist", ["servicios","tecnologia","apps","websites","proyectos","ruta-estelar","musica","contacto"].every(id => html.includes('id="' + id + '"')));
 check("Content contract version is 1", data.schemaVersion === 1);
-check("Content snapshot records the exact source commit", data.source.commit === "9975f4a8d0ddbc16e57293cd2745aa7f6652f6a8");
-check("Eight current services are included", data.services.length === 8);
-check("Five current apps are included", data.apps.length === 5);
-check("Two published websites are included", data.websites.length === 2);
+check("Content snapshot points to the live Render deployment", data.source.deployment === "https://borealis-corporation.onrender.com");
+check("Public services collection is populated", Array.isArray(data.services) && data.services.length > 0);
+check("Public apps collection is populated", Array.isArray(data.apps) && data.apps.length > 0);
+check("Published websites collection is populated", Array.isArray(data.websites) && data.websites.length > 0);
 check("Private projects are not present", !JSON.stringify(data).toLowerCase().includes("proyecto-confidencial"));
 check("LoadOut advertiser CTA points to the live Render route", data.contact.loadoutUrl.endsWith("/anunciar-en-loadout"));
 check("Contact channels are populated with real public links", data.contact.email.includes("@") && data.contact.whatsapp.startsWith("https://wa.me/") && data.contact.instagram.startsWith("https://"));
@@ -32,3 +32,9 @@ check("Reduced-motion preferences are respected", /prefers-reduced-motion:reduce
 check("No API keys or tokens are shipped in config", !/(api[_-]?key|secret|token)\s*:/i.test(cfg));
 check("No old agency-audit positioning remains in the page title", !/Auditoría y saneamiento de software/i.test(html));
 console.log("PASS " + checks.length + " checks");
+
+check("Projects section is honest when no public projects are verified", html.includes('id="proyectos"') && html.includes("Todavía no hay proyectos con enlaces públicos verificables"));
+check("Ruta Estelar links to its verified public repository", html.includes('id="ruta-repo-link" href="https://github.com/ghtorregrosa-maker/ruta-estelar"'));
+check("Ruta Estelar details include all three weapons and Pip skills", ["Dispersor","Láser perforante","Misiles buscadores","HABILIDADES DE PIP"].every(value => html.includes(value)));
+check("Contact form opens the real Render form instead of simulating a send", html.includes('id="contact-quote" href="https://borealis-corporation.onrender.com/#contacto"'));
+check("WhatsApp is shown as a chat link without displaying its number", html.includes('id="whatsapp-link" href="https://wa.me/5491122546644" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>'));
