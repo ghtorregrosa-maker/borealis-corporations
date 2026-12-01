@@ -3,306 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Borealis Corporations | Auditoría y saneamiento de software</title>
-  <meta name="description" content="Auditoría técnica de software y saneamiento de código para agencias y product studios de Argentina, España, Reino Unido y Polonia. Precio fijo y plazos cerrados.">
-  <meta name="theme-color" content="#071C2A">
+  <meta name="theme-color" content="#071b2b">
+  <meta name="description" content="Borealis Corporation conecta estrategia, tecnología e inteligencia artificial para ayudar a las empresas a crecer, automatizar procesos y construir experiencias digitales.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Borealis Corporations | Auditoría y saneamiento de software">
-  <meta property="og:description" content="Revisamos tu código y entregamos los arreglos como pull requests. Precio fijo y plazos cerrados.">
+  <meta property="og:title" content="Borealis Corporation | Tecnología que impulsa crecimiento">
+  <meta property="og:description" content="Transformamos negocios mediante tecnología, automatización e inteligencia artificial.">
+  <title>Borealis Corporation | Tecnología que impulsa crecimiento</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Saltar al contenido</a>
-
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Borealis Corporations, ir al inicio">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#071C2A"/>
-        <path d="M8 46 C 18 20, 28 16, 32 32 S 48 44, 56 14" fill="none" stroke="#3FD3B0" stroke-width="6" stroke-linecap="round"/>
-        <path d="M8 54 C 20 34, 30 30, 36 42 S 50 52, 56 30" fill="none" stroke="#A99BFF" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-      <span>Borealis</span>
-    </a>
-
-    <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
-      <span class="bars" aria-hidden="true"></span>
-    </button>
-
-    <nav id="nav" class="nav" aria-label="Principal">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#ruta-estelar">Ruta Estelar</a>
-      <a href="#paises">Países</a>
-      <a href="#contacto">Contacto</a>
-      <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </button>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Borealis Corporation, inicio"><span class="brand-mark">✦</span><span><b>BOREALIS</b><small>CORPORATION</small></span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    <nav id="site-nav" class="nav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a><a href="#apps">Apps</a><a href="#websites">Sitios publicados</a><a href="#musica">Ecosistema Musical</a><a href="#ruta-estelar">Ruta Estelar</a><a href="#contacto">Contacto</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false">◐</button>
     </nav>
   </header>
-
   <main id="main">
-    <section id="inicio" class="hero" aria-labelledby="hero-title">
-      <canvas id="aurora" aria-hidden="true"></canvas>
-      <div class="hero-inner wrap">
-        <h1 id="hero-title">Auditamos tu software y te entregamos el mapa de qué arreglar.</h1>
-        <p class="hero-lead">Un informe técnico priorizado, con archivo y línea de cada hallazgo, y los arreglos aplicados como pull requests sobre tu repositorio. Precio fijo y plazos cerrados.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#servicios">Ver servicios</a>
-          <a class="btn btn-ghost" data-link="whatsapp" href="#contacto" target="_blank" rel="noopener">Hablar por WhatsApp</a>
-        </div>
+    <section class="hero" id="inicio">
+      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow" id="brand-eyebrow">AI · AUTOMATION · GROWTH</p>
+        <h1 id="brand-headline">Transformamos negocios mediante tecnología, automatización e inteligencia artificial.</h1>
+        <p class="hero-description" id="brand-description">Conectamos estrategia, tecnología e inteligencia artificial para ayudar a las empresas a crecer, automatizar procesos y construir mejores experiencias digitales.</p>
+        <div class="hero-actions"><a class="button button-primary" id="quote-link" href="https://borealis-corporation.onrender.com/#contacto">Solicitar presupuesto <span>↗</span></a><a class="button button-secondary" href="#servicios">Nuestros servicios <span>↓</span></a></div>
+        <div class="hero-proof"><span>◇ Innovación</span><span>⚙ Tecnología</span><span>▥ Resultados</span><span>↗ Crecimiento</span></div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="orbit-core">B<span>✦</span></div><div class="orbit-node node-one">AI</div><div class="orbit-node node-two">∞</div><div class="orbit-node node-three">↗</div></div>
+      <div class="scroll-cue">EXPLORÁ EL ECOSISTEMA <span>↓</span></div>
+    </section>
+
+    <section class="section" id="servicios"><div class="section-heading"><p class="eyebrow">SOLUCIONES PARA CRECER</p><h2>Lo que hacemos <em>por tu proyecto</em></h2><p>Desarrollo a medida. Tecnología aplicada a necesidades reales.</p></div><div class="card-grid" id="services-grid"></div></section>
+    <section class="section section-alt" id="tecnologia"><div class="section-heading"><p class="eyebrow">CAPACIDADES</p><h2>Tecnología de <em>vanguardia</em></h2><p>Integramos tecnología para construir soluciones escalables, seguras y de alto rendimiento.</p></div><div class="tech-grid" id="technology-grid"></div></section>
+    <section class="section" id="apps"><div class="section-heading"><p class="eyebrow">PRODUCTOS BOREALIS</p><h2>Nuestras <em>Apps</em></h2><p>Herramientas listas para acompañar tu trabajo. Los estados reflejan su disponibilidad actual.</p></div><div class="card-grid" id="apps-grid"></div></section>
+    <section class="section section-alt" id="websites"><div class="section-heading"><p class="eyebrow">SITIOS PUBLICADOS</p><h2>Experiencias <em>digitales</em></h2><p>Sitios y herramientas que ya podés visitar.</p></div><div class="card-grid" id="websites-grid"></div></section>
+
+    <section class="stellar section" id="ruta-estelar">
+      <div class="stellar-copy"><p class="eyebrow">BOREALIS · GAME DEVELOPMENT</p><h2>Ruta <em>Estelar</em></h2><p id="stellar-description">Un universo arcade propio. Naves, tecnología de combate y habilidades diseñadas para una experiencia espacial en evolución.</p><div class="stellar-tags" id="stellar-tags"></div><p class="muted">Un desarrollo original de Borealis Corporation.</p><a class="text-link" href="#contacto">Conocer el proyecto ↗</a></div>
+      <div class="stellar-stage" role="img" aria-label="Tres naves espaciales recorren órbitas alrededor de un núcleo luminoso."><div class="stellar-stars"></div><div class="stellar-glow"></div><div class="stellar-core"><span>RUTA<br>ESTELAR</span></div>
+        <div class="stellar-orbit orbit-outer"><span class="ship ship-cyan"><svg viewBox="0 0 64 64"><path d="M32 4 40 25 57 39 39 42 32 59 25 42 7 39 24 25Z" fill="currentColor"/><path d="m32 13 4 15-4 7-4-7Z" fill="#e9fbff"/></svg></span></div>
+        <div class="stellar-orbit orbit-middle"><span class="ship ship-violet"><svg viewBox="0 0 64 64"><path d="M32 5 38 22 58 34 42 40 35 57 29 43 8 39 25 24Z" fill="currentColor"/></svg></span></div>
+        <div class="stellar-orbit orbit-inner"><span class="ship ship-gold"><svg viewBox="0 0 64 64"><path d="M32 3 45 27 57 43 36 40 32 61 28 40 7 43 19 27Z" fill="currentColor"/></svg></span></div>
       </div>
     </section>
 
-    <section id="nosotros" class="section wrap" aria-labelledby="nosotros-title">
-      <div class="about">
-        <div>
-          <h2 id="nosotros-title">Un equipo senior para tu software.</h2>
-          <p>Borealis Corporations revisa y ordena el código de Agencies y product studios. Analizamos tu proyecto como lo haría un equipo senior, entregamos el informe priorizado y dejamos el proyecto documentado para tu cliente o para el próximo equipo.</p>
-          <p>Trabajamos con reglas claras: precio fijo, plazos cerrados, cambios entregados como pull requests sobre tu repositorio y nada en producción sin tu aprobación.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Servicios disponibles</dt><dd><span data-count-available data-count="3">3</span></dd></div>
-          <div><dt>Países donde operamos</dt><dd><span data-count="4">4</span></dd></div>
-          <div><dt>Idiomas de atención</dt><dd><span data-count="3">3</span></dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="servicios" class="section wrap" aria-labelledby="servicios-title">
-      <h2 id="servicios-title">Servicios</h2>
-      <p class="section-lead">Ocho líneas de servicio en cuatro áreas. Los que todavía no tienen entrega están marcados. Filtrá por área o buscá por nombre, y tocá un servicio para ver qué entregamos.</p>
-
-      <div class="toolbar">
-        <div id="filters" class="filters" role="group" aria-label="Filtrar por área"></div>
-        <div class="search">
-          <label for="search">Buscar servicio</label>
-          <input id="search" type="search" placeholder="Nombre, área o palabra clave" autocomplete="off">
-        </div>
-      </div>
-
-      <p id="results-count" class="results-count" aria-live="polite"></p>
-      <div id="grid" class="grid"></div>
-      <div id="empty" class="empty" hidden>
-        <p>No hay servicios que coincidan con la búsqueda.</p>
-        <button id="reset-filters" class="btn btn-outline" type="button">Borrar filtros</button>
-      </div>
-    </section>
-
-    <section id="paises" class="section wrap" aria-labelledby="paises-title">
-      <h2 id="paises-title">Dónde trabajamos</h2>
-      <p class="section-lead">Atendemos empresas en cuatro países, en su idioma y con facturación local.</p>
-
-      <div class="markets">
-        <article class="market">
-          <h3>Argentina</h3>
-          <p>Agencias y product studios de software que entregan proyectos a terceros y necesitan saber en qué estado está el código antes de la próxima entrega.</p>
-          <p class="note">Facturación en dólares, con opción de pago desde la caja de ahorro en dólares del cliente para evitar recargos cambiarios.</p>
-        </article>
-        <article class="market">
-          <h3>España</h3>
-          <p>Agencias y product studios que trabajan con clientes finales y entregran software a nombre de terceros.</p>
-          <p class="note">Facturación en euros. Para el email comercial respetamos el consentimiento que exige la ley: no escribimos en frío.</p>
-        </article>
-        <article class="market">
-          <h3>Reino Unido</h3>
-          <p>Agencias y product studios de software, con atención comercial activa.</p>
-          <p class="note">Atención en inglés.</p>
-        </article>
-        <article class="market">
-          <h3>Polonia</h3>
-          <p>Equipos de software que necesitan limpiar su base de código y ordenar la entrega de sus proyectos.</p>
-          <p class="note">Atención en polaco o inglés.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="ruta-estelar" class="stellar-section" aria-labelledby="ruta-estelar-title">
-      <div class="wrap stellar-layout">
-        <div class="stellar-copy">
-          <p class="stellar-eyebrow">BOREALIS · GAME DEVELOPMENT</p>
-          <h2 id="ruta-estelar-title">Ruta Estelar</h2>
-          <p class="stellar-lead">Un universo arcade propio. Naves, tecnología de combate y habilidades diseñadas para una experiencia espacial en evolución.</p>
-          <div class="stellar-tags" aria-label="Características del universo">
-            <span>Sistemas de armamento</span>
-            <span>Control de área</span>
-            <span>Habilidades de piloto</span>
-          </div>
-          <p class="stellar-description">Tres naves recorren órbitas independientes alrededor del núcleo. La escena está dibujada con SVG y CSS: carga liviana, sin librerías externas y adaptable a pantallas pequeñas.</p>
-          <a class="btn btn-ghost stellar-link" href="#contacto">Conocer el proyecto</a>
-        </div>
-
-        <div class="stellar-stage" role="img" aria-label="Tres naves espaciales de distintos colores orbitan un núcleo luminoso sobre un fondo estrellado.">
-          <div class="stellar-stars" aria-hidden="true"></div>
-          <div class="stellar-glow" aria-hidden="true"></div>
-          <div class="stellar-core" aria-hidden="true">
-            <span class="stellar-core-ring"></span>
-            <span class="stellar-core-label">RUTA<br>ESTELAR</span>
-          </div>
-          <div class="stellar-orbit stellar-orbit--outer" aria-hidden="true">
-            <span class="stellar-ship stellar-ship--cyan">
-              <svg viewBox="0 0 64 64" focusable="false">
-                <path d="M32 4 40 25 57 39 39 42 32 59 25 42 7 39 24 25Z" fill="currentColor"/>
-                <path d="m32 13 4 15-4 7-4-7Z" fill="#E9FBFF"/>
-                <path d="m13 38 12 1-4 8Z M51 38 39 39l4 8Z" fill="#0A2030" opacity=".7"/>
-                <circle cx="32" cy="34" r="3" fill="#071C2A"/>
-              </svg>
-            </span>
-            <span class="stellar-orbit-dot"></span>
-          </div>
-          <div class="stellar-orbit stellar-orbit--middle" aria-hidden="true">
-            <span class="stellar-ship stellar-ship--violet">
-              <svg viewBox="0 0 64 64" focusable="false">
-                <path d="M32 5 38 22 58 34 42 40 35 57 29 43 8 39 25 24Z" fill="currentColor"/>
-                <path d="m32 13 3 15-3 8-4-9Z" fill="#F7F3FF"/>
-                <path d="m13 38 15 1-6 7Z M53 34 38 39l8 7Z" fill="#201A43" opacity=".7"/>
-                <circle cx="32" cy="35" r="3" fill="#17152B"/>
-              </svg>
-            </span>
-            <span class="stellar-orbit-dot"></span>
-          </div>
-          <div class="stellar-orbit stellar-orbit--inner" aria-hidden="true">
-            <span class="stellar-ship stellar-ship--amber">
-              <svg viewBox="0 0 64 64" focusable="false">
-                <path d="M32 6 43 25 54 36 39 41 32 56 25 41 10 36 21 25Z" fill="currentColor"/>
-                <path d="m32 14 5 14-5 8-5-8Z" fill="#FFF7E8"/>
-                <path d="m14 36 13 3-5 7Z M50 36 37 39l5 7Z" fill="#56351A" opacity=".68"/>
-                <circle cx="32" cy="35" r="3" fill="#402816"/>
-              </svg>
-            </span>
-          </div>
-          <p class="stellar-caption" aria-hidden="true">ORBITAL FLIGHT SYSTEM <span>·</span> BOREALIS</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto" class="section wrap" aria-labelledby="contacto-title">
-      <div class="contact">
-        <div class="contact-info">
-          <h2 id="contacto-title">Escribinos</h2>
-          <p>Contanos qué necesitás y te respondemos dentro de un día hábil.</p>
-          <ul class="contact-list contact-list--channels">
-            <li>
-              <a class="contact-channel" data-link="email" href="#contacto" aria-label="Enviar correo electrónico">
-                <span class="contact-channel-label">Correo electrónico</span>
-                <span class="contact-channel-action" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-channel" data-link="whatsapp" href="#contacto" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
-                <span class="contact-channel-label">WhatsApp</span>
-                <span class="contact-channel-action" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-channel" data-link="instagram" href="#contacto" target="_blank" rel="noopener" aria-label="Abrir Instagram">
-                <span class="contact-channel-label">Instagram</span>
-                <span class="contact-channel-action" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-          <button id="copy-email" class="btn btn-outline btn-sm" type="button" hidden>Copiar</button>
-        </div>
-
-        <form id="contact-form" class="form" novalidate>
-          <div class="field">
-            <label for="f-name">Nombre</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <p id="err-name" class="err" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
-            <p id="err-email" class="err" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-phone">Teléfono <span class="opt">(opcional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-phone">
-            <p id="err-phone" class="err" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-topic">Motivo</label>
-            <select id="f-topic" name="topic">
-              <option>Consulta general</option>
-              <option>Interés en un servicio</option>
-              <option>Alianza comercial</option>
-              <option>Trabajar con nosotros</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-message">Mensaje</label>
-            <textarea id="f-message" name="message" rows="5" required aria-describedby="err-message"></textarea>
-            <p id="err-message" class="err" role="alert"></p>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="f-site">No completar este campo</label>
-            <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="consent">
-            <label class="check">
-              <input id="f-privacy" name="privacyNotice" type="checkbox" required aria-describedby="err-privacy">
-              <span>Leí el <a href="privacidad.html">aviso de privacidad</a> y acepto que mis datos se usen para responder esta consulta.</span>
-            </label>
-            <p id="err-privacy" class="err" role="alert"></p>
-            <label class="check">
-              <input id="f-marketing" name="marketingEmail" type="checkbox">
-              <span>Quiero recibir novedades y ofertas por email. Opcional, y se puede cancelar cuando quieras.</span>
-            </label>
-          </div>
-          <div class="actions">
-            <button class="btn btn-primary" type="submit">Enviar mensaje</button>
-            <button id="send-wa" class="btn btn-outline" type="button">Enviar por WhatsApp</button>
-          </div>
-          <p id="form-status" class="status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
+    <section class="section music-section" id="musica"><div class="section-heading"><p class="eyebrow">BOREALIS AUDIO DIVISION</p><h2>Ecosistema <em>Musical</em></h2><p id="music-description">Herramientas y conocimiento para productores. Un espacio dedicado a plugins, recursos para DAWs y aprendizaje musical.</p></div><div class="card-grid" id="music-grid"></div></section>
+    <section class="section section-alt" id="contacto"><div class="contact-panel"><div><p class="eyebrow">HAGAMOS ALGO GRANDE</p><h2>Tu próxima idea <em>empieza acá.</em></h2><p>Contanos qué necesitás y exploremos juntos la solución tecnológica adecuada.</p><div class="contact-links"><a id="email-link" href="mailto:borealismakeprograms@gmail.com">Correo electrónico ↗</a><a id="whatsapp-link" href="https://wa.me/5491122546644" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a id="instagram-link" href="https://www.instagram.com/borealis.corporations/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div><div class="contact-cta"><span class="eyebrow">¿TENÉS UN PROYECTO?</span><h3>Convirtamos una idea en algo real.</h3><a class="button button-primary" id="contact-quote" href="https://borealis-corporation.onrender.com/#contacto">Solicitar presupuesto <span>↗</span></a><a class="button button-secondary" id="loadout-link" href="https://borealis-corporation.onrender.com/anunciar-en-loadout">Anunciar en LOADOUT <span>↗</span></a></div></div></section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> Borealis Corporations. Todos los derechos reservados.</p>
-      <nav class="footer-nav" aria-label="Legal">
-        <a href="privacidad.html">Aviso de privacidad</a>
-        <a href="#inicio">Volver arriba</a>
-      </nav>
-    </div>
-  </footer>
-
-  <a id="wa-float" class="wa-float" data-link="whatsapp" href="#contacto" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.02 3C8.83 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.72A13 13 0 0 0 16.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3Zm0 23.8c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.96 1.02 1.06-3.86-.26-.4A10.77 10.77 0 0 1 5.2 16c0-5.96 4.86-10.8 10.82-10.8S26.8 10.04 26.8 16 21.98 26.8 16.02 26.8Zm5.93-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.22.32-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.6-1.91-1.8-2.23-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.72s1.17 3.15 1.33 3.37c.16.22 2.3 3.5 5.56 4.92.78.34 1.38.54 1.85.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg>
-    <span class="wa-label">WhatsApp</span>
-  </a>
-
-  <dialog id="project-dialog" class="dialog" aria-labelledby="dlg-title">
-    <div class="dlg-head">
-      <p class="dlg-meta"><span id="dlg-category"></span></p>
-      <button id="dlg-close" class="icon-btn" type="button" aria-label="Cerrar detalle">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div id="dlg-swatch" class="swatch swatch-lg" aria-hidden="true"></div>
-    <h3 id="dlg-title"></h3>
-    <p id="dlg-soon" class="soon-note" hidden>Este servicio todavía no está disponible. Podés escribirnos igual y te avisamos cuándo lo lanzamos.</p>
-    <p id="dlg-desc"></p>
-    <dl id="dlg-metrics" class="metrics"></dl>
-    <ul id="dlg-tags" class="tags"></ul>
-    <div class="actions">
-      <button id="dlg-consult" class="btn btn-primary" type="button">Consultar por este servicio</button>
-      <button id="dlg-close-2" class="btn btn-outline" type="button">Cerrar</button>
-    </div>
-  </dialog>
-
-  <noscript>
-    <p class="noscript">Este sitio necesita JavaScript para mostrar los servicios y el formulario. Podés escribirnos directamente por email o WhatsApp.</p>
-  </noscript>
-
-  <script src="js/config.js"></script>
-  <script src="js/services.js"></script>
-  <script src="js/aurora.js"></script>
-  <script src="js/main.js"></script>
+  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-mark">✦</span><span><b>BOREALIS</b><small>CORPORATION</small></span></a><nav><a href="#servicios">Servicios</a><a href="#apps">Apps</a><a href="#websites">Sitios publicados</a><a href="#musica">Ecosistema Musical</a><a href="#ruta-estelar">Ruta Estelar</a><a id="privacy-link" href="https://borealis-corporation.onrender.com/privacidad">Privacidad</a></nav><p>© <span id="year">2026</span> Borealis Corporation. Todos los derechos reservados.</p><small id="sync-status" aria-live="polite">Catálogo público · sincronización disponible</small></footer>
 </body>
 </html>
