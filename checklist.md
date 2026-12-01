@@ -18,7 +18,7 @@
 - [x] Ruta Estelar con tres órbitas independientes
 - [x] `prefers-reduced-motion`
 - [x] Workflow Playwright configurado para validar 375×812 y 1440×900 tras publicar
-- [ ] Confirmar resultado real de Playwright en 375×812 y 1440×900
+- [x] Playwright PASS real en 375×812 y 1440×900, sin overflow horizontal
 
 ## Contacto
 - [x] Correo: borealismakeprograms@gmail.com
@@ -42,5 +42,6 @@
 - [x] CI con sintaxis JavaScript y pruebas runtime
 - [x] Detección de contenido sensible en el snapshot
 - [x] CI y despliegue Pages de la integración de paridad completados
-- [ ] Confirmar CI y deploy del test browser
-- [ ] Confirmar Playwright en móvil y escritorio
+- [x] CI del test browser completado
+- [x] Despliegue Pages completado
+- [x] Playwright móvil y escritorio completado

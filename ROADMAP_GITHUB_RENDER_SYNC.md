@@ -29,7 +29,7 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 - [x] Respetar `prefers-reduced-motion`.
 - [x] Incorporar el detalle de armamento y habilidades publicado por Render.
 - [x] Añadir comprobación automática real con Chromium a 375×812 y 1440×900 después de cada deploy.
-- [ ] Confirmar la primera ejecución del workflow responsive post-deploy.
+- [x] Confirmar la primera ejecución del workflow responsive post-deploy: PASS.
 
 ### 3. Contacto y formularios
 - [x] Email, WhatsApp e Instagram con enlaces públicos verificados.
@@ -56,8 +56,8 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 ### 6. Publicación
 - [x] GitHub Pages habilitado desde main / raíz.
 - [x] Publicación previa inspeccionada en navegador: 22 tarjetas, contenido Render sincronizado y enlaces de contacto correctos.
-- [ ] Confirmar el resultado del workflow `Pages responsive browser QA` para 375×812 y 1440×900.
-- [ ] Confirmar el último SHA y el estado final de GitHub Actions.
+- [x] Confirmar el resultado del workflow `Pages responsive browser QA` para 375×812 y 1440×900: PASS.
+- [x] Confirmar el SHA publicado y el estado final de Site CI, Pages deploy y Playwright.
 
 ## Decisiones técnicas
 
@@ -72,3 +72,7 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 - Pruebas GitHub Actions de runtime: PASS después de corregir el salto de línea malformado en `js/main.js`.
 - Inspección del sitio publicado: 8 servicios, 5 capacidades tecnológicas, 5 apps, 2 sitios y 2 bloques musicales; sincronización confirmada desde Render.
 - Inspección del formulario Render: no se envió ningún mensaje real.
+- Playwright PASS en el sitio publicado (commit `04022608`): 375×812 con document/body width 375; 1440×900 con document/body width 1440; cero overflow horizontal.
+- Menú móvil abre y cierra correctamente; escritorio muestra navegación inline; 8 servicios, 5 capacidades, 5 apps, 2 sitios, 2 bloques musicales, 3 naves y 3 armas.
+- `prefers-reduced-motion` desactiva la animación orbital (`animationName: none`); cero errores JavaScript no capturados.
+- GitHub Actions: Site CI PASS, pages build and deployment PASS, Pages responsive browser QA PASS.
