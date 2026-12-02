@@ -584,3 +584,66 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
     font-size: .43em;
   }
 }
+
+
+/* Cinematic ship flybys: viewport-wide, decorative and always behind content. */
+.hero.hero-premium { isolation: auto; }
+.hero.hero-premium::before { z-index: 0; }
+.hero-grid { z-index: 1; }
+.hero-layout,
+main > section > .section-heading,
+main > section > .card-grid,
+main > section > .tech-grid,
+main > section > .projects-empty,
+main > section > .stellar-copy,
+main > section > .contact-panel,
+.footer > * {
+  position: relative;
+  z-index: 5;
+}
+.scroll-cue { z-index: 5; }
+
+#stellar-flyby-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+#stellar-flyby-layer .stellar-flyby-ship {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  opacity: 0;
+  filter: drop-shadow(0 0 9px rgba(67, 194, 255, .4));
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+#stellar-flyby-layer .stellar-flyby-ship svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stellar {
+  grid-template-columns: minmax(0, 1fr);
+}
+.stellar-copy {
+  width: min(100%, 920px);
+  max-width: 920px;
+}
+.stellar-stage { display: none !important; }
+
+/* The reference neural stays in the hero; no second neural is allowed below it. */
+main > section:not(.hero) [data-neural-network],
+footer [data-neural-network] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stellar-flyby-layer { display: none !important; }
+  #stellar-flyby-layer .stellar-flyby-ship { animation: none !important; }
+}

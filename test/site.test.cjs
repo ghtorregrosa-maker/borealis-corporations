@@ -21,7 +21,7 @@ check("Private projects are not present", !JSON.stringify(data).toLowerCase().in
 check("LoadOut advertiser CTA points to the live Render route", data.contact.loadoutUrl.endsWith("/anunciar-en-loadout"));
 check("Contact channels are populated with real public links", data.contact.email.includes("@") && data.contact.whatsapp.startsWith("https://wa.me/") && data.contact.instagram.startsWith("https://"));
 check("Music ecosystem includes plugins and tutorials", data.music.tracks.length === 2 && data.music.tracks.some(x => x.title === "Plugins") && data.music.tracks.some(x => x.title === "Tutoriales de música"));
-check("Ruta Estelar has three animated orbital ships", (html.match(/class="stellar-orbit orbit-/g) || []).length === 3 && /@keyframes spin/.test(css));
+check("Neural is mounted exactly once in the hero and never below it", (html.match(/data-neural-network/g) || []).length === 1 && /class="hero hero-premium"[\s\S]*?data-neural-network[\s\S]*?<\/section>/.test(html) && !/<footer[\s\S]*data-neural-network/.test(html));
 check("Local snapshot fallback is implemented", /snapshotPath/.test(cfg) && /Copia pública de respaldo/.test(js));
 check("Render live API is configured with local fallback", /api\/public-site/.test(cfg) && /contentEndpoint/.test(js));
 check("Remote content schema is validated", /schemaVersion !== 1/.test(js));
@@ -30,6 +30,7 @@ check("External links use safe protocols and noopener", /url\.protocol === "http
 check("Theme toggle and mobile navigation exist", /theme-toggle/.test(html) && /menu-toggle/.test(html));
 const neuralSourceForMotion = fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8");
 const visualRefreshCss = fs.readFileSync(path.join(root, "css/visual-refresh.css"), "utf8");
+const flybySource = fs.readFileSync(path.join(root, "js/stellar-flyby.js"), "utf8");
 check("Reduced-motion preferences are respected", /prefers-reduced-motion: reduce/.test(visualRefreshCss) && /prefers-reduced-motion/.test(neuralSourceForMotion));
 check("No API keys or tokens are shipped in config", !/(api[_-]?key|secret|token)\s*:/i.test(cfg));
 check("No old agency-audit positioning remains in the page title", !/Auditoría y saneamiento de software/i.test(html));
@@ -42,7 +43,7 @@ check("WhatsApp is shown as a chat link without displaying its number", html.inc
 
 check("Post-deploy responsive browser workflow and test are present", fs.existsSync(path.join(root, ".github/workflows/pages-responsive.yml")) && fs.existsSync(path.join(root, "test/responsive.browser.cjs")));
 
-check("Ruta Estelar orbital speeds are independent (22s, 16s, 12s)", /\.stellar-orbit\{[^}]*animation:spin 22s/.test(css) && /\.orbit-middle\{[^}]*animation-duration:16s/.test(css) && /\.orbit-inner\{[^}]*animation-duration:12s/.test(css));
+check("Ruta Estelar uses random viewport-wide flybys instead of orbital motion", html.includes("js/stellar-flyby.js") && flybySource.includes("Math.random") && flybySource.includes(".animate("));
 
 const neuralSource = fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8");
 check("Render neural uses the same pinned Three.js engine", fs.existsSync(path.join(root, "js/neural-network.js")) && neuralSource.includes("three@0.186.1"));
@@ -51,5 +52,10 @@ check("Six Render capability panels sit around the neural core", (html.match(/cl
 check("Legacy 2D neural canvas is removed", !/getContext\(["']2d["']\)/.test(js));
 check("Premium visual design system loads after base styles", html.includes("css/visual-refresh.css"));
 check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => html.includes('class="ship ' + name + '">')) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
+check("Flyby layer is decorative and cannot intercept clicks", /pointer-events:\s*none/.test(visualRefreshCss) && flybySource.includes('aria-hidden'));
+check("Foreground content is layered above the moving ships", /z-index:\s*4/.test(visualRefreshCss) && /z-index:\s*5/.test(visualRefreshCss));
+check("Legacy orbital chamber is hidden but its three vector ship assets remain available", /\.stellar-stage\s*\{[^}]*display:\s*none/s.test(visualRefreshCss) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
+check("Flybys respect reduced-motion preferences", /prefers-reduced-motion/.test(flybySource) && /prefers-reduced-motion: reduce/.test(visualRefreshCss));
+
 
 console.log("PASS " + checks.length + " checks");
