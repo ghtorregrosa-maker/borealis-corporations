@@ -45,3 +45,11 @@
 - [x] CI del test browser completado
 - [x] Despliegue Pages completado
 - [x] Playwright móvil y escritorio completado
+
+
+## Refresh visual
+- [ ] Neural de Render (Three.js 0.186.1) en el hero.
+- [ ] Seis módulos de capacidades alrededor del neural.
+- [ ] Nueva identidad visual premium en toda la página.
+- [ ] Tres naves SVG rediseñadas con siluetas detalladas.
+- [ ] Pruebas visuales 375px / escritorio y WebGL.

@@ -63,3 +63,13 @@ GitHub Pages publica desde la rama `main`, carpeta raíz. No hay paso de compila
 - El contrato remoto contiene únicamente datos públicos.
 - Los enlaces externos usan HTTPS y `noopener noreferrer`.
 - La animación respeta `prefers-reduced-motion`.
+
+
+## Identidad visual y neural 3D
+
+- El hero adopta la composición de Render: marca y mensaje editorial a la izquierda, núcleo neuronal 3D a la derecha y seis módulos de capacidades alrededor.
+- `js/neural-network.js` adapta el componente `NeuralNetwork3D` de Render sin React, conservando geometría, materiales físicos, luces, partículas, conexiones, tres anillos y respuesta al puntero.
+- Se utiliza exactamente Three.js `0.186.1`, la misma versión declarada por el proyecto Render. Se carga desde jsDelivr con versión fijada.
+- `css/visual-refresh.css` define la identidad premium azul/cian, tipografía, ritmo editorial, superficies y responsive de todo el sitio.
+- Ruta Estelar mantiene las tres órbitas (22s, 16s y 12s) y usa tres naves SVG originales, con fuselaje, alas, cabina y propulsores diferenciados.
+- El neural usa un fallback visual si WebGL no está disponible y se detiene al ocultarse la pestaña; respeta `prefers-reduced-motion`.

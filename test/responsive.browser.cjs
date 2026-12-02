@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borealis-corporations/";
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
@@ -14,6 +14,10 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
     await page.waitForFunction(() => {
       const status = document.querySelector("#sync-status")?.textContent || "";
       return status.includes("Render") || status.includes("respaldo");
+    }, null, { timeout: 60000 });
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector("#neural-canvas canvas.neural-webgl-canvas");
+      return canvas && canvas.width > 0 && canvas.height > 0 && document.querySelector("#neural-canvas")?.dataset.neuralReady === "true";
     }, null, { timeout: 60000 });
 
     const inspect = async (width, height) => {
@@ -37,6 +41,12 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
           weapons: document.querySelectorAll("#ruta-estelar .stellar-detail").length,
           orbitDurations: Array.from(document.querySelectorAll("#ruta-estelar .stellar-orbit"), el => getComputedStyle(el).animationDuration),
           orbitDirections: Array.from(document.querySelectorAll("#ruta-estelar .stellar-orbit"), el => getComputedStyle(el).animationDirection),
+          neuralReady: $("#neural-canvas")?.dataset.neuralReady === "true",
+          neuralEngine: $("#neural-canvas")?.dataset.neuralEngine || null,
+          neuralCanvasWidth: $("#neural-canvas canvas")?.width || 0,
+          neuralCanvasHeight: $("#neural-canvas canvas")?.height || 0,
+          neuralServices: document.querySelectorAll(".neural-service").length,
+          shipSvgPaths: document.querySelectorAll("#ruta-estelar .ship svg path").length,
           syncStatus: $("#sync-status").textContent
         };
       });
@@ -50,6 +60,11 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
     assert.ok(mobile.services > 0 && mobile.apps > 0 && mobile.websites > 0 && mobile.music > 0, "public cards render on mobile");
     assert.equal(mobile.ships, 3, "three orbital ships render on mobile");
     assert.equal(mobile.weapons, 3, "three Ruta Estelar weapon cards render on mobile");
+    assert.equal(mobile.neuralReady, true, "Render neural WebGL scene is mounted on mobile");
+    assert.equal(mobile.neuralEngine, "three@0.186.1", "exact Render Three.js version is used");
+    assert.ok(mobile.neuralCanvasWidth > 0 && mobile.neuralCanvasHeight > 0, "mobile neural canvas is sized");
+    assert.equal(mobile.neuralServices, 6, "six capability panels render on mobile");
+    assert.ok(mobile.shipSvgPaths >= 12, "spacecraft contain detailed vector silhouettes");
     assert.deepEqual(mobile.orbitDurations, ["22s", "16s", "12s"], "three ships have independent orbit speeds");
     assert.ok(mobile.orbitDirections.includes("reverse"), "middle orbit runs in reverse");
 
@@ -72,6 +87,9 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
     assert.equal(desktop.menuDisplay, "none", "desktop hides mobile menu button");
     assert.equal(desktop.navDisplay, "flex", "desktop navigation is visible");
     assert.equal(desktop.ships, 3, "three orbital ships render on desktop");
+    assert.equal(desktop.neuralReady, true, "Render neural WebGL scene is mounted on desktop");
+    assert.equal(desktop.neuralEngine, "three@0.186.1", "desktop uses the Render Three.js version");
+    assert.ok(desktop.neuralCanvasWidth > 0 && desktop.neuralCanvasHeight > 0, "desktop neural canvas is sized");
     assert.deepEqual(desktop.orbitDurations, ["22s", "16s", "12s"], "desktop retains independent orbit speeds");
 
     await page.emulateMedia({ reducedMotion: "reduce" });

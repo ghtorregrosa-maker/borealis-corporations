@@ -16,3 +16,11 @@
 - Validación real post-deploy PASS: 375×812 y 1440×900 sin overflow; menú móvil abre/cierra; tres naves y tres armas; `prefers-reduced-motion` y cero errores JS.
 
 - Añadida comprobación runtime de las tres velocidades orbitales independientes de Ruta Estelar (22s, 16s y 12s) y del sentido inverso de la órbita central.
+
+
+## 2026-12-01 — Premium visual refresh
+
+- Neural 3D de Render con Three.js 0.186.1 y composición de seis servicios.
+- Sistema visual premium azul/cian para hero, navegación, secciones, tarjetas, contacto y pie.
+- Tres cazas espaciales SVG originales para Ruta Estelar; órbitas conservadas.
+- Pruebas browser ampliadas para verificar WebGL, versión Three.js, naves y responsive.

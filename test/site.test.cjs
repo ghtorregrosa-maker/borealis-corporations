@@ -40,6 +40,13 @@ check("WhatsApp is shown as a chat link without displaying its number", html.inc
 
 check("Post-deploy responsive browser workflow and test are present", fs.existsSync(path.join(root, ".github/workflows/pages-responsive.yml")) && fs.existsSync(path.join(root, "test/responsive.browser.cjs")));
 
-console.log("PASS " + checks.length + " checks");
-
 check("Ruta Estelar orbital speeds are independent (22s, 16s, 12s)", /\.stellar-orbit\{[^}]*animation:spin 22s/.test(css) && /\.orbit-middle\{[^}]*animation-duration:16s/.test(css) && /\.orbit-inner\{[^}]*animation-duration:12s/.test(css));
+
+check("Render neural uses the same pinned Three.js engine", fs.existsSync(path.join(root, "js/neural-network.js")) && /three@0\\.186\\.1/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")));
+check("Render neural geometry and lighting are present", /IcosahedronGeometry\\(0\\.78, 4\\)/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")) && /MeshPhysicalMaterial/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")) && /PointLight/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")));
+check("Six Render capability panels sit around the neural core", (html.match(/class="neural-service service-/g) || []).length === 6);
+check("Legacy 2D neural canvas is removed", !/getContext\(["']2d["']\)/.test(js));
+check("Premium visual design system loads after base styles", /css\\/visual-refresh\\.css/.test(html));
+check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => new RegExp('class="' + name + '"><svg').test(html)) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
+
+console.log("PASS " + checks.length + " checks");

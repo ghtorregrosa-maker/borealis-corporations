@@ -14,8 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/visual-refresh.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/main.js"></script>
+  <script type="module" src="js/neural-network.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -28,17 +30,45 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="inicio">
-      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    <section class="hero hero-premium" id="inicio">
       <div class="hero-grid"></div>
-      <div class="hero-copy">
-        <p class="eyebrow" id="brand-eyebrow">AI · AUTOMATION · GROWTH</p>
-        <h1 id="brand-headline">Transformamos negocios mediante tecnología, automatización e inteligencia artificial.</h1>
-        <p class="hero-description" id="brand-description">Conectamos estrategia, tecnología e inteligencia artificial para ayudar a las empresas a crecer, automatizar procesos y construir mejores experiencias digitales.</p>
-        <div class="hero-actions"><a class="button button-primary" id="quote-link" href="https://borealis-corporation.onrender.com/#contacto" target="_blank" rel="noopener noreferrer>Solicitar presupuesto <span>↗</span></a><a class="button button-secondary" href="#servicios">Nuestros servicios <span>↓</span></a></div>
-        <div class="hero-proof"><span>◇ Innovación</span><span>⚙ Tecnología</span><span>▥ Resultados</span><span>↗ Crecimiento</span></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" id="brand-eyebrow">AI · AUTOMATION · GROWTH</p>
+          <h1 class="hero-brand">BOREALIS<span>CORPORATION</span></h1>
+          <p class="hero-headline" id="brand-headline">Transformamos negocios mediante tecnología, automatización e inteligencia artificial.</p>
+          <p class="hero-description" id="brand-description">Conectamos estrategia, tecnología e inteligencia artificial para ayudar a las empresas a crecer, automatizar procesos y construir mejores experiencias digitales.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="quote-link" href="https://borealis-corporation.onrender.com/#contacto" target="_blank" rel="noopener noreferrer">Solicitar presupuesto <span>↗</span></a>
+            <a class="button button-secondary" href="#servicios">Explorar servicios <span>↓</span></a>
+          </div>
+          <div class="hero-proof">
+            <span><i>◇</i> Innovación</span>
+            <span><i>⌘</i> Tecnología</span>
+            <span><i>▥</i> Datos</span>
+            <span><i>↗</i> Crecimiento</span>
+          </div>
+          <div class="hero-footnote"><span class="hero-footnote-line"></span> TECNOLOGÍA APLICADA A DESAFÍOS REALES</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="neural-stage" aria-label="Núcleo neuronal tridimensional de Borealis Corporation">
+            <div class="neural-aura"></div>
+            <div id="neural-canvas" class="neural-canvas" data-neural-network aria-hidden="true"></div>
+            <div class="neural-orbit neural-orbit-outer"></div>
+            <div class="neural-orbit neural-orbit-inner"></div>
+            <div class="neural-core-label"><span>BOREALIS</span><small>NEURAL NETWORK</small></div>
+            <div class="neural-service-layer" aria-label="Capacidades tecnológicas">
+              <a class="neural-service service-ai" href="#servicios"><b>✳</b><span><strong>Inteligencia Artificial</strong><small>Agentes · Modelos · IA</small></span></a>
+              <a class="neural-service service-cloud" href="#servicios"><b>⌁</b><span><strong>Cloud Computing</strong><small>Infraestructura · APIs</small></span></a>
+              <a class="neural-service service-software" href="#servicios"><b>‹/›</b><span><strong>Desarrollo de Software</strong><small>Web · Apps · Sistemas</small></span></a>
+              <a class="neural-service service-data" href="#servicios"><b>▥</b><span><strong>Análisis de Datos</strong><small>Información · Decisiones</small></span></a>
+              <a class="neural-service service-automation" href="#servicios"><b>⚙</b><span><strong>Automatización</strong><small>Procesos · Integraciones</small></span></a>
+              <a class="neural-service service-security" href="#servicios"><b>⛨</b><span><strong>Ciberseguridad</strong><small>Protección · Continuidad</small></span></a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="orbit-core">B<span>✦</span></div><div class="orbit-node node-one">AI</div><div class="orbit-node node-two">∞</div><div class="orbit-node node-three">↗</div></div>
       <div class="scroll-cue">EXPLORÁ EL ECOSISTEMA <span>↓</span></div>
     </section>
 
