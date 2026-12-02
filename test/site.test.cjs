@@ -28,7 +28,9 @@ check("Remote content schema is validated", /schemaVersion !== 1/.test(js));
 check("DOM content is inserted as text, not HTML", /textContent/.test(js) && !/innerHTML/.test(js));
 check("External links use safe protocols and noopener", /url\.protocol === "https:"/.test(js) && /noopener noreferrer/.test(js));
 check("Theme toggle and mobile navigation exist", /theme-toggle/.test(html) && /menu-toggle/.test(html));
-check("Reduced-motion preferences are respected", /prefers-reduced-motion:reduce/.test(css) && /prefers-reduced-motion/.test(js));
+const neuralSourceForMotion = fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8");
+const visualRefreshCss = fs.readFileSync(path.join(root, "css/visual-refresh.css"), "utf8");
+check("Reduced-motion preferences are respected", /prefers-reduced-motion: reduce/.test(visualRefreshCss) && /prefers-reduced-motion/.test(neuralSourceForMotion));
 check("No API keys or tokens are shipped in config", !/(api[_-]?key|secret|token)\s*:/i.test(cfg));
 check("No old agency-audit positioning remains in the page title", !/Auditoría y saneamiento de software/i.test(html));
 
