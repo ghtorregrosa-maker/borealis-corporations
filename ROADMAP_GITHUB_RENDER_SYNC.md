@@ -78,10 +78,23 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 - GitHub Actions: Site CI PASS, pages build and deployment PASS, Pages responsive browser QA PASS.
 
 
-## Refresh de identidad visual
+## Refresh de identidad visual — PUBLICADO
 
-- [ ] Copiar el componente neural 3D de Render a una implementación estática sin React, fijando Three.js 0.186.1.
-- [ ] Rediseñar el hero con seis módulos de capacidades.
-- [ ] Aplicar la nueva identidad azul/cian en todas las secciones.
-- [ ] Sustituir naves geométricas por SVG detallados conservando órbitas.
-- [ ] Verificar el neural WebGL y responsive con Chromium.
+- [x] Port estático de `NeuralNetwork3D` de Render, sin React, fijado a Three.js 0.186.1.
+- [x] Núcleo icosaédrico físico, wireframe, iluminación, halo, partículas, conexiones y tres anillos 3D.
+- [x] Hero de dos columnas con seis módulos flotantes (IA, Cloud, Software, Datos, Automatización y Ciberseguridad).
+- [x] Nueva dirección visual premium azul/cian aplicada a navbar, hero, secciones, tarjetas, servicios, productos, Ruta Estelar, contacto y footer.
+- [x] Tres cazas SVG originales con fuselaje, alas, cabina y propulsores; 27 trazados SVG en total.
+- [x] Órbitas originales conservadas: 22s, 16s y 12s; sentido inverso de la órbita central.
+- [x] Fallback visual si WebGL no está disponible; render en pausa cuando la pestaña se oculta.
+- [x] Respeto de `prefers-reduced-motion`.
+
+### Verificación publicada (commit `9211eb84`)
+
+- [x] Site CI: PASS — 35 comprobaciones estáticas + 19 de runtime.
+- [x] GitHub Pages build and deployment: PASS.
+- [x] Playwright contra la URL pública: PASS en 375×812 y 1440×900.
+- [x] Neural WebGL montado: Three.js 0.186.1; canvas 357×470 en móvil y 722×650 en escritorio.
+- [x] Seis paneles de capacidades, tres naves, tres órbitas y enlaces verificados.
+- [x] Cero overflow horizontal: document/body 375px en móvil y 1440px en escritorio.
+- [x] Cero errores JavaScript no capturados.

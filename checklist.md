@@ -47,9 +47,14 @@
 - [x] Playwright móvil y escritorio completado
 
 
-## Refresh visual
-- [ ] Neural de Render (Three.js 0.186.1) en el hero.
-- [ ] Seis módulos de capacidades alrededor del neural.
-- [ ] Nueva identidad visual premium en toda la página.
-- [ ] Tres naves SVG rediseñadas con siluetas detalladas.
-- [ ] Pruebas visuales 375px / escritorio y WebGL.
+## Refresh visual — PUBLICADO
+- [x] Neural 3D de Render portado con Three.js 0.186.1.
+- [x] Núcleo, partículas, enlaces, luces y anillos 3D equivalentes al componente Render.
+- [x] Seis módulos de capacidades en el hero.
+- [x] Identidad premium azul/cian aplicada a toda la página.
+- [x] Tres naves SVG detalladas y diferenciadas; 27 paths.
+- [x] Órbitas 22s/16s/12s y sentido inverso central conservados.
+- [x] Fallback WebGL, pausa por pestaña oculta y reduced motion.
+- [x] Chromium PASS a 375×812 y 1440×900.
+- [x] NeuralReady=true y Three.js 0.186.1 en ambos viewports.
+- [x] Sin overflow, sin errores JS.

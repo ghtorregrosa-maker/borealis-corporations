@@ -24,3 +24,14 @@
 - Sistema visual premium azul/cian para hero, navegación, secciones, tarjetas, contacto y pie.
 - Tres cazas espaciales SVG originales para Ruta Estelar; órbitas conservadas.
 - Pruebas browser ampliadas para verificar WebGL, versión Three.js, naves y responsive.
+
+
+## 2026-12-02 — Publicación del rediseño premium
+
+- Publicado el neural 3D de Render (Three.js 0.186.1), con el mismo núcleo físico, wireframe, luces, partículas, conexiones y anillos.
+- Hero ampliado con seis módulos de capacidades orbitando visualmente el neural.
+- Sistema visual azul/cian y tipografía editorial aplicado a toda la web.
+- Ruta Estelar renovada con tres naves SVG originales, 27 trazados en total; órbitas de 22s, 16s y 12s intactas.
+- Site CI PASS: 35 checks estáticos y 19 runtime.
+- Pages deploy PASS y Playwright post-deploy PASS: 375×812 y 1440×900, neural WebGL activo, cero overflow y cero errores JavaScript.
+- Commit publicado: `9211eb84c61b07b82adc87757cc1e99ffddadcee`.
