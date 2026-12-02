@@ -64,9 +64,12 @@
 
     const nextFrame = 1 - activeFrame;
     const target = frames[nextFrame];
-    const [world, planet] = target.querySelectorAll("img");
-    world.src = scene.world;
-    planet.src = scene.planet;
+    const landscapes = target.querySelectorAll(".stellar-scenery__world");
+    const planet = target.querySelector(".stellar-scenery__planet");
+    landscapes.forEach(landscape => {
+      landscape.src = scene.world;
+    });
+    if (planet) planet.src = scene.planet;
     target.dataset.sceneIndex = String(index);
 
     // Force the next frame to paint before its opacity is raised.

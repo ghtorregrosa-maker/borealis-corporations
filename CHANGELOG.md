@@ -36,6 +36,13 @@
 - Pages deploy PASS y Playwright post-deploy PASS: 375×812 y 1440×900, neural WebGL activo, cero overflow y cero errores JavaScript.
 - Commit publicado: `9211eb84c61b07b82adc87757cc1e99ffddadcee`.
 
+## 2026-12-02 — Refuerzo visual de los escenarios de Ruta Estelar
+
+- Aumentada la presencia de los seis planetas y de los paisajes ambientales.
+- Cada escena muestra dos planos del ecosistema del planeta (izquierda y centro), con el planeta destacado a la derecha.
+- Reducida la opacidad de secciones alternas, tarjetas, panel de Ruta Estelar y contacto para dejar ver el fondo sin perder legibilidad.
+- Ampliadas las pruebas estáticas y browser para verificar carga de ambos planos, visibilidad del planeta y composición responsive.
+
 ## 2026-12-01 — Escenarios evolutivos de Ruta Estelar
 
 - Importados cinco fondos ambientales desde `Ruta_Estelar_Image_Kit/fondos_escenarios.png` y separados en recursos optimizados por mundo.
