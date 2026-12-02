@@ -29,8 +29,8 @@ Sitio corporativo estático de Borealis Corporation, publicado en GitHub Pages. 
 
 - Tres naves SVG atraviesan aleatoriamente el viewport en una capa decorativa detrás del contenido. No capturan clics ni tapan navegación o texto.
 - Después del hero se activa una secuencia de fondos y planetas del `Ruta_Estelar_Image_Kit`. Los escenarios avanzan al entrar en Servicios, Tecnología, Apps, Sitios, Proyectos y Ruta Estelar.
-- Se usan cinco fondos recortados de `fondos_escenarios.png` y los seis planetas individuales `planeta_01` a `planeta_06`. Las láminas de transición con títulos no se usan como fondos para evitar duplicar texto en pantalla.
-- La capa permanece fija y translúcida mientras se navega por el sitio, debajo de secciones, tarjetas y enlaces; cambia de mundo con fundidos cruzados de dos capas.
+- Se usan cinco fondos recortados de `fondos_escenarios.png` y los seis planetas individuales `planeta_01` a `planeta_06`. Cada escena distribuye el paisaje en dos planos horizontales (izquierda y centro) y reserva la derecha para el planeta; las láminas de transición con títulos no se usan como fondos para evitar duplicar texto en pantalla.
+- La capa permanece fija y translúcida mientras se navega por el sitio, debajo de secciones, tarjetas y enlaces; cambia de mundo con fundidos cruzados de dos capas. Las superficies principales se mantienen más transparentes para que se perciba el ecosistema sin perder contraste de lectura.
 - El movimiento decorativo respeta `prefers-reduced-motion`; las escenas se siguen pudiendo recorrer sin animaciones.
 - El enlace apunta al repositorio público verificado. No se publica un APK ni una versión de descarga sin un artefacto público verificable.
 

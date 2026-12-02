@@ -69,7 +69,11 @@ check("Scenery respects the hero boundary and follows scroll without timers", sc
 check("Scenery activation includes the mobile and desktop anchor scroll offsets", /heroFinished = hero\.getBoundingClientRect\(\)\.bottom <= headerHeight \+ 36/.test(scenerySource));
 check("Scenery and its images cannot intercept clicks", /#stellar-scenery\s*\{[^}]*pointer-events:\s*none/s.test(visualRefreshCss) && /aria-hidden="true"/.test(html));
 check("Foreground sections remain above the scenic layer", /#stellar-scenery\s*\{[^}]*z-index:\s*1/s.test(visualRefreshCss) && /#main > section:not\(\.hero\)\s*\{[^}]*z-index:\s*2/s.test(visualRefreshCss));
-check("Lower sections use translucent surfaces to reveal the backgrounds", /linear-gradient\(180deg, rgba\(8,15,24,.78\), rgba\(7,13,21,.84\)\)/.test(visualRefreshCss) && /rgba\(4,8,14,.88\)/.test(visualRefreshCss));
+check("Lower sections use lighter translucent surfaces to reveal the backgrounds", /rgba\(8,15,24,.48\)/.test(visualRefreshCss) && /rgba\(7,13,21,.6\)/.test(visualRefreshCss) && /rgba\(4,8,14,.88\)/.test(visualRefreshCss));
+check("Each crossfade frame layers left and center landscape art around a separate planet", (html.match(/stellar-scenery__world--left/g) || []).length === 2 && (html.match(/stellar-scenery__world--center/g) || []).length === 2 && (html.match(/stellar-scenery__planet/g) || []).length === 2);
+check("Scenery JavaScript updates both landscape planes and the planet on each world change", scenerySource.includes('querySelectorAll(".stellar-scenery__world")') && scenerySource.includes('querySelector(".stellar-scenery__planet")'));
+check("Planets and landscape layers have increased visual prominence", /stellar-scenery__world--center\s*\{[^}]*opacity:\s*\.68/s.test(visualRefreshCss) && /stellar-scenery__planet\s*\{[^}]*opacity:\s*\.78/s.test(visualRefreshCss));
+check("Main ecosystem cards are less opaque while preserving their borders", /rgba\(13,27,42,.74\)/.test(visualRefreshCss) && /rgba\(7,14,24,.82\)/.test(visualRefreshCss));
 check("Scenery entry respects reduced motion", /prefers-reduced-motion: reduce/.test(visualRefreshCss) && /prefers-reduced-motion/.test(scenerySource));
 check("Post-deploy browser workflow executes the scenery sequence test", fs.readFileSync(path.join(root, ".github/workflows/pages-responsive.yml"), "utf8").includes("node test/scenery.browser.cjs"));
 

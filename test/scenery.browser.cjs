@@ -34,7 +34,11 @@ const url = process.env.SCENERY_URL || "https://ghtorregrosa-maker.github.io/bor
         frames: layer?.querySelectorAll("[data-scenery-frame]").length,
         index: layer?.dataset.sceneIndex,
         worldLoaded: active?.querySelector(".stellar-scenery__world")?.naturalWidth > 0,
+        landscapeCount: active?.querySelectorAll(".stellar-scenery__world").length,
+        landscapesLoaded: Array.from(active?.querySelectorAll(".stellar-scenery__world") || []).every(image => image.naturalWidth > 0),
+        landscapeOpacities: Array.from(active?.querySelectorAll(".stellar-scenery__world") || []).map(image => Number(getComputedStyle(image).opacity)),
         planetLoaded: active?.querySelector(".stellar-scenery__planet")?.naturalWidth > 0,
+        planetOpacity: Number(getComputedStyle(active?.querySelector(".stellar-scenery__planet")).opacity),
         worldWidth: active?.querySelector(".stellar-scenery__world")?.naturalWidth,
         planetWidth: active?.querySelector(".stellar-scenery__planet")?.naturalWidth
       };
@@ -43,6 +47,10 @@ const url = process.env.SCENERY_URL || "https://ghtorregrosa-maker.github.io/bor
     assert.equal(initial.frames, 2, "two frames are available for crossfading");
     assert.equal(initial.index, "0", "the first planet is the initial state");
     assert.equal(initial.worldLoaded, true, "first world background loads");
+    assert.equal(initial.landscapeCount, 2, "each scene has left and center landscape planes");
+    assert.equal(initial.landscapesLoaded, true, "both landscape planes load");
+    assert.ok(initial.landscapeOpacities.every(opacity => opacity >= 0.5), "landscape planes are clearly visible");
+    assert.ok(initial.planetOpacity >= 0.7, "planet is visibly brighter than the previous pass");
     assert.equal(initial.planetLoaded, true, "first planet asset loads");
 
     await page.locator("#menu-toggle").click();
@@ -59,17 +67,30 @@ const url = process.env.SCENERY_URL || "https://ghtorregrosa-maker.github.io/bor
         pointerEvents: getComputedStyle(layer).pointerEvents,
         zIndex: Number(getComputedStyle(layer).zIndex),
         sectionZ: Number(getComputedStyle(document.querySelector("#servicios")).zIndex),
+        landscapeCount: layer.querySelectorAll(".stellar-scenery__frame.is-active .stellar-scenery__world").length,
+        landscapeWidths: Array.from(layer.querySelectorAll(".stellar-scenery__frame.is-active .stellar-scenery__world")).map(image => Math.round(image.getBoundingClientRect().width)),
+        planetOpacity: Number(getComputedStyle(layer.querySelector(".stellar-scenery__frame.is-active .stellar-scenery__planet")).opacity),
         planet: layer.querySelector(".stellar-scenery__frame.is-active .stellar-scenery__planet")?.getAttribute("src")
       };
     });
     assert.ok(mobileBase.width <= 376, "mobile has no horizontal overflow");
     assert.equal(mobileBase.pointerEvents, "none", "scenery cannot capture clicks");
     assert.ok(mobileBase.zIndex < mobileBase.sectionZ, "section content stays above scenery");
+    assert.equal(mobileBase.landscapeCount, 2, "mobile displays both landscape planes");
+    assert.ok(mobileBase.landscapeWidths.every(width => width > 0), "mobile landscape planes occupy visible width");
+    assert.ok(mobileBase.planetOpacity >= 0.7, "mobile planet remains prominent");
 
     await page.locator("#tecnologia").scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector("#stellar-scenery")?.dataset.sceneIndex === "1", null, { timeout: 8000 });
-    const secondPlanet = await page.locator("#stellar-scenery .stellar-scenery__frame.is-active .stellar-scenery__planet").getAttribute("src");
-    assert.ok(secondPlanet.endsWith("planet-02.png"), "the technology section advances to planet two");
+    const secondScene = await page.evaluate(() => {
+      const active = document.querySelector("#stellar-scenery .stellar-scenery__frame.is-active");
+      return {
+        planet: active.querySelector(".stellar-scenery__planet")?.getAttribute("src"),
+        landscapes: Array.from(active.querySelectorAll(".stellar-scenery__world")).map(image => image.getAttribute("src"))
+      };
+    });
+    assert.ok(secondScene.planet.endsWith("planet-02.png"), "the technology section advances to planet two");
+    assert.ok(secondScene.landscapes.length === 2 && secondScene.landscapes.every(src => src.endsWith("world-02.png")), "both landscape planes follow the second planet");
 
     await page.locator("#ruta-estelar").scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector("#stellar-scenery")?.dataset.sceneIndex === "5", null, { timeout: 8000 });
@@ -82,13 +103,26 @@ const url = process.env.SCENERY_URL || "https://ghtorregrosa-maker.github.io/bor
       window.scrollTo(0, 0);
     });
     await page.waitForFunction(() => !document.querySelector("#stellar-scenery")?.classList.contains("is-visible"), null, { timeout: 5000 });
-    const desktop = await page.evaluate(() => ({
-      width: document.documentElement.scrollWidth,
-      layerZ: Number(getComputedStyle(document.querySelector("#stellar-scenery")).zIndex),
-      firstWorld: document.querySelector("#stellar-scenery .stellar-scenery__world")?.naturalWidth
-    }));
+    const desktop = await page.evaluate(() => {
+      const layer = document.querySelector("#stellar-scenery");
+      const active = layer.querySelector(".stellar-scenery__frame.is-active");
+      const landscapes = Array.from(active.querySelectorAll(".stellar-scenery__world"));
+      return {
+        width: document.documentElement.scrollWidth,
+        layerZ: Number(getComputedStyle(layer).zIndex),
+        landscapeCount: landscapes.length,
+        landscapeWidths: landscapes.map(image => Math.round(image.getBoundingClientRect().width)),
+        landscapeOpacities: landscapes.map(image => Number(getComputedStyle(image).opacity)),
+        planetOpacity: Number(getComputedStyle(active.querySelector(".stellar-scenery__planet")).opacity),
+        firstWorld: landscapes[0]?.naturalWidth
+      };
+    });
     assert.ok(desktop.width <= 1441, "desktop has no horizontal overflow");
     assert.ok(desktop.layerZ < 2, "scenery stays behind content at desktop size");
+    assert.equal(desktop.landscapeCount, 2, "desktop displays both landscape planes");
+    assert.ok(desktop.landscapeWidths.every(width => width > 0), "desktop landscape planes occupy visible width");
+    assert.ok(desktop.landscapeOpacities.every(opacity => opacity >= 0.6), "desktop landscapes remain prominent");
+    assert.ok(desktop.planetOpacity >= 0.75, "desktop planet remains prominent");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.locator("#servicios").scrollIntoViewIfNeeded();
