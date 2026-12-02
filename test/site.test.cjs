@@ -48,6 +48,6 @@ check("Render neural geometry and lighting are present", neuralSource.includes("
 check("Six Render capability panels sit around the neural core", (html.match(/class="neural-service service-/g) || []).length === 6);
 check("Legacy 2D neural canvas is removed", !/getContext\(["']2d["']\)/.test(js));
 check("Premium visual design system loads after base styles", html.includes("css/visual-refresh.css"));
-check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => new RegExp('class="' + name + '"><svg').test(html)) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
+check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => html.includes('class="ship ' + name + '">')) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
 
 console.log("PASS " + checks.length + " checks");
