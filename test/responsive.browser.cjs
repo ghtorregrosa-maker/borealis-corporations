@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borealis-corporations/";
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
