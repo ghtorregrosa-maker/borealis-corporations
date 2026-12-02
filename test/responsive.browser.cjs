@@ -55,6 +55,14 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
           neuralCanvasHeight: $("#neural-canvas canvas")?.height || 0,
           neuralServices: document.querySelectorAll(".neural-service").length,
           shipSvgPaths: document.querySelectorAll("#ruta-estelar .ship svg path").length,
+          sceneryExists: !!$("#stellar-scenery"),
+          sceneryVisible: $("#stellar-scenery")?.classList.contains("is-visible") || false,
+          sceneryIndex: $("#stellar-scenery")?.dataset.sceneIndex || null,
+          sceneryPointerEvents: $("#stellar-scenery") ? getComputedStyle($("#stellar-scenery")).pointerEvents : null,
+          sceneryZ: $("#stellar-scenery") ? Number(getComputedStyle($("#stellar-scenery")).zIndex) : null,
+          sectionZ: Number(getComputedStyle($("#servicios")).zIndex),
+          sceneryFrames: document.querySelectorAll("#stellar-scenery [data-scenery-frame]").length,
+          sceneryPlanet: $("#stellar-scenery .stellar-scenery__frame.is-active .stellar-scenery__planet")?.getAttribute("src") || null,
           syncStatus: $("#sync-status").textContent
         };
       });
@@ -92,6 +100,35 @@ const url = process.env.PAGES_URL || "https://ghtorregrosa-maker.github.io/borea
     assert.equal(await page.locator("#instagram-link").getAttribute("href"), "https://www.instagram.com/borealis.corporations/");
     assert.equal(await page.locator("#contact-quote").getAttribute("href"), "https://borealis-corporation.onrender.com/#contacto");
     assert.equal(await page.locator("#ruta-repo-link").getAttribute("href"), "https://github.com/ghtorregrosa-maker/ruta-estelar");
+
+    await page.locator("#servicios").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const layer = document.querySelector("#stellar-scenery");
+      return layer?.classList.contains("is-visible") && layer.dataset.sceneIndex === "0";
+    }, null, { timeout: 10000 });
+    const firstScenery = await page.locator("#stellar-scenery .stellar-scenery__frame.is-active .stellar-scenery__planet").getAttribute("src");
+    const sceneryLayer = await page.locator("#stellar-scenery").evaluate(el => ({
+      pointerEvents: getComputedStyle(el).pointerEvents,
+      zIndex: Number(getComputedStyle(el).zIndex),
+      sectionZ: Number(getComputedStyle(document.querySelector("#servicios")).zIndex),
+      frameCount: el.querySelectorAll("[data-scenery-frame]").length
+    }));
+    assert.equal(sceneryLayer.pointerEvents, "none", "scenery never blocks page interactions");
+    assert.ok(sceneryLayer.zIndex < sceneryLayer.sectionZ, "scenery stays behind the page sections");
+    assert.equal(sceneryLayer.frameCount, 2, "scenery crossfades between two reusable frames");
+
+    await page.locator("#ruta-estelar").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector("#stellar-scenery")?.dataset.sceneIndex === "5", null, { timeout: 10000 });
+    const finalScenery = await page.locator("#stellar-scenery .stellar-scenery__frame.is-active .stellar-scenery__planet").getAttribute("src");
+    assert.notEqual(firstScenery, finalScenery, "the planet changes as the visitor reaches Ruta Estelar");
+    assert.ok(finalScenery.endsWith("planet-06.png"), "the final visible scene uses the sixth planet from the kit");
+
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+    });
+    await page.waitForFunction(() => !document.querySelector("#stellar-scenery")?.classList.contains("is-visible"), null, { timeout: 5000 });
+
 
     const desktop = await inspect(1440, 900);
     assert.equal(desktop.width, 1440, "desktop viewport is 1440px");

@@ -58,3 +58,14 @@
 - [x] Chromium PASS a 375×812 y 1440×900.
 - [x] NeuralReady=true y Three.js 0.186.1 en ambos viewports.
 - [x] Sin overflow, sin errores JS.
+
+## Escenarios evolutivos Ruta Estelar
+- [x] Cinco fondos ambientales del kit incorporados y separados por mundo.
+- [x] Seis planetas individuales importados desde el kit.
+- [x] Secuencia de escenas activada después del hero.
+- [x] Progresión ligada a las secciones de la página.
+- [x] Capa fija detrás del contenido, con dos frames y fundido cruzado.
+- [x] Imágenes y naves no interceptan clics.
+- [x] Soporte para `prefers-reduced-motion`.
+- [x] Prueba browser local: fondos cargan, cambia de planeta, sin overflow ni errores JS.
+- [ ] Verificación final post-deploy en GitHub Pages.
