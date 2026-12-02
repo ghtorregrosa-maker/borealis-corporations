@@ -66,6 +66,7 @@ check("All five Ruta Estelar world backgrounds were imported", worldAssets.every
 check("All six individual planets from Ruta Estelar were imported", planetAssets.every(file => fs.existsSync(file)));
 check("Scenery progression follows the real page sections", ["servicios","tecnologia","apps","websites","proyectos","ruta-estelar","musica","contacto"].every(id => scenerySource.includes('["' + id + '"')) && scenerySource.includes("showScene(sceneIndex)"));
 check("Scenery respects the hero boundary and follows scroll without timers", scenerySource.includes("hero.getBoundingClientRect().bottom") && scenerySource.includes('addEventListener("scroll"') && !/setInterval|setTimeout/.test(scenerySource));
+check("Scenery activation includes the mobile and desktop anchor scroll offsets", /heroFinished = hero\.getBoundingClientRect\(\)\.bottom <= headerHeight \+ 36/.test(scenerySource));
 check("Scenery and its images cannot intercept clicks", /#stellar-scenery\s*\{[^}]*pointer-events:\s*none/s.test(visualRefreshCss) && /aria-hidden="true"/.test(html));
 check("Foreground sections remain above the scenic layer", /#stellar-scenery\s*\{[^}]*z-index:\s*1/s.test(visualRefreshCss) && /#main > section:not\(\.hero\)\s*\{[^}]*z-index:\s*2/s.test(visualRefreshCss));
 check("Lower sections use translucent surfaces to reveal the backgrounds", /linear-gradient\(180deg, rgba\(8,15,24,.78\), rgba\(7,13,21,.84\)\)/.test(visualRefreshCss) && /rgba\(4,8,14,.88\)/.test(visualRefreshCss));

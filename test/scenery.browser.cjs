@@ -45,7 +45,8 @@ const url = process.env.SCENERY_URL || "https://ghtorregrosa-maker.github.io/bor
     assert.equal(initial.worldLoaded, true, "first world background loads");
     assert.equal(initial.planetLoaded, true, "first planet asset loads");
 
-    await page.locator("#servicios").scrollIntoViewIfNeeded();
+    await page.locator("#menu-toggle").click();
+    await page.locator('#site-nav a[href="#servicios"]').click();
     await page.waitForFunction(() => {
       const layer = document.querySelector("#stellar-scenery");
       return layer?.classList.contains("is-visible") && layer.dataset.sceneIndex === "0";
