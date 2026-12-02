@@ -81,7 +81,7 @@
   function update() {
     scheduledFrame = 0;
     const headerHeight = window.matchMedia("(max-width: 760px)").matches ? 68 : 78;
-    const heroFinished = hero.getBoundingClientRect().bottom <= headerHeight + 8;
+    const heroFinished = hero.getBoundingClientRect().bottom <= headerHeight + 36;
     layer.classList.toggle("is-visible", heroFinished);
     if (!heroFinished) {
       layer.dataset.sceneIndex = "0";
