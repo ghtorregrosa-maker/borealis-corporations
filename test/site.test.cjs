@@ -21,7 +21,7 @@ check("Private projects are not present", !JSON.stringify(data).toLowerCase().in
 check("LoadOut advertiser CTA points to the live Render route", data.contact.loadoutUrl.endsWith("/anunciar-en-loadout"));
 check("Contact channels are populated with real public links", data.contact.email.includes("@") && data.contact.whatsapp.startsWith("https://wa.me/") && data.contact.instagram.startsWith("https://"));
 check("Music ecosystem includes plugins and tutorials", data.music.tracks.length === 2 && data.music.tracks.some(x => x.title === "Plugins") && data.music.tracks.some(x => x.title === "Tutoriales de música"));
-check("Neural is mounted exactly once in the hero and never below it", (html.match(/data-neural-network/g) || []).length === 1 && /<section class="hero hero-premium"[\\s\\S]*data-neural-network[\\s\\S]*?<\\/section>/.test(html) && !/<footer[\\s\\S]*data-neural-network/.test(html));
+check("Neural is mounted exactly once in the hero and never below it", (html.match(/data-neural-network/g) || []).length === 1 && /class="hero hero-premium"[\s\S]*?data-neural-network[\s\S]*?<\/section>/.test(html) && !/<footer[\s\S]*data-neural-network/.test(html));
 check("Local snapshot fallback is implemented", /snapshotPath/.test(cfg) && /Copia pública de respaldo/.test(js));
 check("Render live API is configured with local fallback", /api\/public-site/.test(cfg) && /contentEndpoint/.test(js));
 check("Remote content schema is validated", /schemaVersion !== 1/.test(js));
@@ -52,9 +52,9 @@ check("Six Render capability panels sit around the neural core", (html.match(/cl
 check("Legacy 2D neural canvas is removed", !/getContext\(["']2d["']\)/.test(js));
 check("Premium visual design system loads after base styles", html.includes("css/visual-refresh.css"));
 check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => html.includes('class="ship ' + name + '">')) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
-check("Flyby layer is decorative and cannot intercept clicks", /pointer-events:\\s*none/.test(visualRefreshCss) && flybySource.includes('aria-hidden'));
-check("Foreground content is layered above the moving ships", /z-index:\\s*4/.test(visualRefreshCss) && /z-index:\\s*5/.test(visualRefreshCss));
-check("Legacy orbital chamber is hidden but its three vector ship assets remain available", /\\.stellar-stage\\s*\\{[^}]*display:\\s*none/s.test(visualRefreshCss) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
+check("Flyby layer is decorative and cannot intercept clicks", /pointer-events:\s*none/.test(visualRefreshCss) && flybySource.includes('aria-hidden'));
+check("Foreground content is layered above the moving ships", /z-index:\s*4/.test(visualRefreshCss) && /z-index:\s*5/.test(visualRefreshCss));
+check("Legacy orbital chamber is hidden but its three vector ship assets remain available", /\.stellar-stage\s*\{[^}]*display:\s*none/s.test(visualRefreshCss) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
 check("Flybys respect reduced-motion preferences", /prefers-reduced-motion/.test(flybySource) && /prefers-reduced-motion: reduce/.test(visualRefreshCss));
 
 
