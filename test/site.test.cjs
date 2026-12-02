@@ -28,7 +28,9 @@ check("Remote content schema is validated", /schemaVersion !== 1/.test(js));
 check("DOM content is inserted as text, not HTML", /textContent/.test(js) && !/innerHTML/.test(js));
 check("External links use safe protocols and noopener", /url\.protocol === "https:"/.test(js) && /noopener noreferrer/.test(js));
 check("Theme toggle and mobile navigation exist", /theme-toggle/.test(html) && /menu-toggle/.test(html));
-check("Reduced-motion preferences are respected", /prefers-reduced-motion:reduce/.test(css) && /prefers-reduced-motion/.test(js));
+const neuralSourceForMotion = fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8");
+const visualRefreshCss = fs.readFileSync(path.join(root, "css/visual-refresh.css"), "utf8");
+check("Reduced-motion preferences are respected", /prefers-reduced-motion: reduce/.test(visualRefreshCss) && /prefers-reduced-motion/.test(neuralSourceForMotion));
 check("No API keys or tokens are shipped in config", !/(api[_-]?key|secret|token)\s*:/i.test(cfg));
 check("No old agency-audit positioning remains in the page title", !/Auditoría y saneamiento de software/i.test(html));
 
@@ -40,6 +42,14 @@ check("WhatsApp is shown as a chat link without displaying its number", html.inc
 
 check("Post-deploy responsive browser workflow and test are present", fs.existsSync(path.join(root, ".github/workflows/pages-responsive.yml")) && fs.existsSync(path.join(root, "test/responsive.browser.cjs")));
 
-console.log("PASS " + checks.length + " checks");
-
 check("Ruta Estelar orbital speeds are independent (22s, 16s, 12s)", /\.stellar-orbit\{[^}]*animation:spin 22s/.test(css) && /\.orbit-middle\{[^}]*animation-duration:16s/.test(css) && /\.orbit-inner\{[^}]*animation-duration:12s/.test(css));
+
+const neuralSource = fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8");
+check("Render neural uses the same pinned Three.js engine", fs.existsSync(path.join(root, "js/neural-network.js")) && neuralSource.includes("three@0.186.1"));
+check("Render neural geometry and lighting are present", neuralSource.includes("new THREE.IcosahedronGeometry(0.78, 4)") && neuralSource.includes("MeshPhysicalMaterial") && neuralSource.includes("PointLight"));
+check("Six Render capability panels sit around the neural core", (html.match(/class="neural-service service-/g) || []).length === 6);
+check("Legacy 2D neural canvas is removed", !/getContext\(["']2d["']\)/.test(js));
+check("Premium visual design system loads after base styles", html.includes("css/visual-refresh.css"));
+check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => html.includes('class="ship ' + name + '">')) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
+
+console.log("PASS " + checks.length + " checks");

@@ -76,3 +76,12 @@ La sincronización remota y el fallback local están implementados. El sitio pub
 - Menú móvil abre y cierra correctamente; escritorio muestra navegación inline; 8 servicios, 5 capacidades, 5 apps, 2 sitios, 2 bloques musicales, 3 naves y 3 armas.
 - `prefers-reduced-motion` desactiva la animación orbital (`animationName: none`); cero errores JavaScript no capturados.
 - GitHub Actions: Site CI PASS, pages build and deployment PASS, Pages responsive browser QA PASS.
+
+
+## Refresh de identidad visual
+
+- [ ] Copiar el componente neural 3D de Render a una implementación estática sin React, fijando Three.js 0.186.1.
+- [ ] Rediseñar el hero con seis módulos de capacidades.
+- [ ] Aplicar la nueva identidad azul/cian en todas las secciones.
+- [ ] Sustituir naves geométricas por SVG detallados conservando órbitas.
+- [ ] Verificar el neural WebGL y responsive con Chromium.

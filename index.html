@@ -14,8 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/visual-refresh.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/main.js"></script>
+  <script type="module" src="js/neural-network.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -28,17 +30,45 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="inicio">
-      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    <section class="hero hero-premium" id="inicio">
       <div class="hero-grid"></div>
-      <div class="hero-copy">
-        <p class="eyebrow" id="brand-eyebrow">AI · AUTOMATION · GROWTH</p>
-        <h1 id="brand-headline">Transformamos negocios mediante tecnología, automatización e inteligencia artificial.</h1>
-        <p class="hero-description" id="brand-description">Conectamos estrategia, tecnología e inteligencia artificial para ayudar a las empresas a crecer, automatizar procesos y construir mejores experiencias digitales.</p>
-        <div class="hero-actions"><a class="button button-primary" id="quote-link" href="https://borealis-corporation.onrender.com/#contacto" target="_blank" rel="noopener noreferrer>Solicitar presupuesto <span>↗</span></a><a class="button button-secondary" href="#servicios">Nuestros servicios <span>↓</span></a></div>
-        <div class="hero-proof"><span>◇ Innovación</span><span>⚙ Tecnología</span><span>▥ Resultados</span><span>↗ Crecimiento</span></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" id="brand-eyebrow">AI · AUTOMATION · GROWTH</p>
+          <h1 class="hero-brand">BOREALIS<span>CORPORATION</span></h1>
+          <p class="hero-headline" id="brand-headline">Transformamos negocios mediante tecnología, automatización e inteligencia artificial.</p>
+          <p class="hero-description" id="brand-description">Conectamos estrategia, tecnología e inteligencia artificial para ayudar a las empresas a crecer, automatizar procesos y construir mejores experiencias digitales.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="quote-link" href="https://borealis-corporation.onrender.com/#contacto" target="_blank" rel="noopener noreferrer">Solicitar presupuesto <span>↗</span></a>
+            <a class="button button-secondary" href="#servicios">Explorar servicios <span>↓</span></a>
+          </div>
+          <div class="hero-proof">
+            <span><i>◇</i> Innovación</span>
+            <span><i>⌘</i> Tecnología</span>
+            <span><i>▥</i> Datos</span>
+            <span><i>↗</i> Crecimiento</span>
+          </div>
+          <div class="hero-footnote"><span class="hero-footnote-line"></span> TECNOLOGÍA APLICADA A DESAFÍOS REALES</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="neural-stage" aria-label="Núcleo neuronal tridimensional de Borealis Corporation">
+            <div class="neural-aura"></div>
+            <div id="neural-canvas" class="neural-canvas" data-neural-network aria-hidden="true"></div>
+            <div class="neural-orbit neural-orbit-outer"></div>
+            <div class="neural-orbit neural-orbit-inner"></div>
+            <div class="neural-core-label"><span>BOREALIS</span><small>NEURAL NETWORK</small></div>
+            <div class="neural-service-layer" aria-label="Capacidades tecnológicas">
+              <a class="neural-service service-ai" href="#servicios"><b>✳</b><span><strong>Inteligencia Artificial</strong><small>Agentes · Modelos · IA</small></span></a>
+              <a class="neural-service service-cloud" href="#servicios"><b>⌁</b><span><strong>Cloud Computing</strong><small>Infraestructura · APIs</small></span></a>
+              <a class="neural-service service-software" href="#servicios"><b>‹/›</b><span><strong>Desarrollo de Software</strong><small>Web · Apps · Sistemas</small></span></a>
+              <a class="neural-service service-data" href="#servicios"><b>▥</b><span><strong>Análisis de Datos</strong><small>Información · Decisiones</small></span></a>
+              <a class="neural-service service-automation" href="#servicios"><b>⚙</b><span><strong>Automatización</strong><small>Procesos · Integraciones</small></span></a>
+              <a class="neural-service service-security" href="#servicios"><b>⛨</b><span><strong>Ciberseguridad</strong><small>Protección · Continuidad</small></span></a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="orbit-core">B<span>✦</span></div><div class="orbit-node node-one">AI</div><div class="orbit-node node-two">∞</div><div class="orbit-node node-three">↗</div></div>
       <div class="scroll-cue">EXPLORÁ EL ECOSISTEMA <span>↓</span></div>
     </section>
 
@@ -52,9 +82,60 @@
     <section class="stellar section" id="ruta-estelar">
       <div class="stellar-copy"><p class="eyebrow">BOREALIS · GAME DEVELOPMENT</p><h2>Ruta <em>Estelar</em></h2><p id="stellar-description">Un universo arcade propio. Naves, tecnología de combate y habilidades diseñadas para una experiencia espacial en evolución.</p><div class="stellar-tags" id="stellar-tags"></div><p class="eyebrow stellar-subtitle">SISTEMAS DE ARMAMENTO</p><div class="stellar-details" aria-label="Sistemas de armamento de Ruta Estelar"><article class="stellar-detail"><span class="stellar-detail-kicker">CONTROL DE ÁREA</span><h3>Dispersor</h3><p>Abanico de disparos para cubrir más espacio.</p></article><article class="stellar-detail"><span class="stellar-detail-kicker">DAÑO LINEAL</span><h3>Láser perforante</h3><p>Un rayo concentrado que atraviesa enemigos.</p></article><article class="stellar-detail"><span class="stellar-detail-kicker">SEGUIMIENTO</span><h3>Misiles buscadores</h3><p>Proyectiles que persiguen al objetivo cercano.</p></article></div><div class="stellar-skill"><p class="eyebrow">HABILIDADES DE PIP</p><h3>Defensa o ataque. Vos elegís.</h3><p>DEFENSA neutraliza proyectiles y activa protección temporal. ATAQUE descarga energía sobre los enemigos en pantalla.</p></div><p class="muted">Un desarrollo original de Borealis Corporation.</p><a class="text-link" id="ruta-repo-link" href="https://github.com/ghtorregrosa-maker/ruta-estelar" target="_blank" rel="noopener noreferrer">Ver repositorio del videojuego ↗</a></div>
       <div class="stellar-stage" role="img" aria-label="Tres naves espaciales recorren órbitas alrededor de un núcleo luminoso."><div class="stellar-stars"></div><div class="stellar-glow"></div><div class="stellar-core"><span>RUTA<br>ESTELAR</span></div>
-        <div class="stellar-orbit orbit-outer"><span class="ship ship-cyan"><svg viewBox="0 0 64 64"><path d="M32 4 40 25 57 39 39 42 32 59 25 42 7 39 24 25Z" fill="currentColor"/><path d="m32 13 4 15-4 7-4-7Z" fill="#e9fbff"/></svg></span></div>
-        <div class="stellar-orbit orbit-middle"><span class="ship ship-violet"><svg viewBox="0 0 64 64"><path d="M32 5 38 22 58 34 42 40 35 57 29 43 8 39 25 24Z" fill="currentColor"/></svg></span></div>
-        <div class="stellar-orbit orbit-inner"><span class="ship ship-gold"><svg viewBox="0 0 64 64"><path d="M32 3 45 27 57 43 36 40 32 61 28 40 7 43 19 27Z" fill="currentColor"/></svg></span></div>
+        <div class="stellar-orbit orbit-outer"><span class="ship ship-cyan">
+          <svg viewBox="0 0 120 120" role="presentation" aria-hidden="true">
+            <defs>
+              <linearGradient id="ship-cyan-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6fbff"/><stop offset=".38" stop-color="#63dfff"/><stop offset="1" stop-color="#12659f"/></linearGradient>
+              <linearGradient id="ship-cyan-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7efff"/><stop offset=".5" stop-color="#2589ce"/><stop offset="1" stop-color="#092a52"/></linearGradient>
+              <radialGradient id="ship-cyan-glass"><stop stop-color="#fff"/><stop offset=".35" stop-color="#9ef6ff"/><stop offset="1" stop-color="#167db5"/></radialGradient>
+            </defs>
+            <path d="M59 8 69 36 105 67 91 82 68 74 63 104 57 104 52 74 29 82 15 67 51 36Z" fill="url(#ship-cyan-wing)" stroke="#b6f5ff" stroke-width="1.7"/>
+            <path d="m60 5 13 43-5 46-8 15-8-15-5-46Z" fill="url(#ship-cyan-hull)" stroke="#d9fbff" stroke-width="2"/>
+            <path d="m51 39-26 28 20-7M69 39l26 28-20-7" fill="none" stroke="#e3fbff" stroke-width="2" opacity=".8"/>
+            <path d="m60 23 7 24-7 15-7-15Z" fill="url(#ship-cyan-glass)" stroke="#e8feff" stroke-width="1.4"/>
+            <path d="m53 66 7 13 7-13-3 27h-8Z" fill="#0b2d51" opacity=".8"/>
+            <path d="m50 86-7 17 14-7M70 86l7 17-14-7" fill="#3acfff" opacity=".7"/>
+            <path d="m22 68 17 4-10 6ZM98 68l-17 4 10 6Z" fill="#e0fbff" opacity=".8"/>
+            <path d="m54 102 6 12 6-12" fill="none" stroke="#8af0ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="m55 109 5 8 5-8" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+          </svg>
+        </span></div>
+        <div class="stellar-orbit orbit-middle"><span class="ship ship-violet">
+          <svg viewBox="0 0 120 120" role="presentation" aria-hidden="true">
+            <defs>
+              <linearGradient id="ship-violet-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1efff"/><stop offset=".42" stop-color="#b6a7ff"/><stop offset="1" stop-color="#5549a8"/></linearGradient>
+              <linearGradient id="ship-violet-wing"><stop stop-color="#d9d1ff"/><stop offset=".5" stop-color="#8172db"/><stop offset="1" stop-color="#28204f"/></linearGradient>
+              <radialGradient id="ship-violet-glass"><stop stop-color="#fff"/><stop offset=".38" stop-color="#d4caff"/><stop offset="1" stop-color="#6855c4"/></radialGradient>
+            </defs>
+            <path d="M60 8 72 40 111 66 97 87 69 77 65 104 55 104 51 77 23 87 9 66 48 40Z" fill="url(#ship-violet-wing)" stroke="#ded8ff" stroke-width="1.8"/>
+            <path d="m60 5 15 39-5 51-10 17-10-17-5-51Z" fill="url(#ship-violet-hull)" stroke="#eeeaff" stroke-width="2"/>
+            <path d="m49 43-31 26 28-10M71 43l31 26-28-10" fill="none" stroke="#e8e2ff" stroke-width="2" opacity=".8"/>
+            <path d="m60 24 8 21-8 17-8-17Z" fill="url(#ship-violet-glass)" stroke="#fff" stroke-width="1.4"/>
+            <path d="m51 72 9 10 9-10-4 22h-10Z" fill="#33275f"/>
+            <path d="m45 88-9 16 19-8M75 88l9 16-19-8" fill="#a99aff" opacity=".85"/>
+            <path d="m14 68 20 5-14 7ZM106 68l-20 5 14 7Z" fill="#f0eaff" opacity=".8"/>
+            <path d="m55 105 5 11 5-11" fill="none" stroke="#d2c7ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="m60 110 0 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span></div>
+        <div class="stellar-orbit orbit-inner"><span class="ship ship-gold">
+          <svg viewBox="0 0 120 120" role="presentation" aria-hidden="true">
+            <defs>
+              <linearGradient id="ship-gold-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7df"/><stop offset=".4" stop-color="#ffc978"/><stop offset="1" stop-color="#a85b26"/></linearGradient>
+              <linearGradient id="ship-gold-wing"><stop stop-color="#ffe4ab"/><stop offset=".5" stop-color="#d78a44"/><stop offset="1" stop-color="#66361f"/></linearGradient>
+              <radialGradient id="ship-gold-glass"><stop stop-color="#fff"/><stop offset=".4" stop-color="#ffe4a3"/><stop offset="1" stop-color="#ae642a"/></radialGradient>
+            </defs>
+            <path d="M60 9 76 37 111 57 103 84 74 82 68 103 52 103 46 82 17 84 9 57 44 37Z" fill="url(#ship-gold-wing)" stroke="#ffe4b7" stroke-width="1.8"/>
+            <path d="m60 5 17 40-7 51-10 18-10-18-7-51Z" fill="url(#ship-gold-hull)" stroke="#fff0d2" stroke-width="2"/>
+            <path d="m45 43-28 18 28-2M75 43l28 18-28-2" fill="none" stroke="#fff0ce" stroke-width="2" opacity=".8"/>
+            <path d="m60 25 8 21-8 18-8-18Z" fill="url(#ship-gold-glass)" stroke="#fff9ea" stroke-width="1.4"/>
+            <path d="m48 72 12 10 12-10-5 23H53Z" fill="#74401f"/>
+            <path d="m45 87-10 15 20-8M75 87l10 15-20-8" fill="#ffc16d" opacity=".85"/>
+            <path d="m14 58 22 4-17 8ZM106 58l-22 4 17 8Z" fill="#fff0d0" opacity=".85"/>
+            <path d="m54 105 6 13 6-13" fill="none" stroke="#ffd08a" stroke-width="4" stroke-linecap="round"/>
+            <path d="m60 111 0 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span></div>
       </div>
     </section>
 

@@ -130,28 +130,8 @@
     if (event.target.closest("a")) { nav.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); }
   });
 
-  const canvas = $("#neural-canvas");
-  const ctx = canvas.getContext("2d");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (ctx) {
-    let width = 0, height = 0, frame = 0;
-    const points = Array.from({ length: 38 }, (_, i) => ({ x: Math.random(), y: Math.random(), phase: i * .7, radius: 1 + Math.random() * 1.5 }));
-    const resize = () => { const rect = canvas.getBoundingClientRect(); width = canvas.width = Math.max(1, Math.floor(rect.width * devicePixelRatio)); height = canvas.height = Math.max(1, Math.floor(rect.height * devicePixelRatio)); ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); };
-    const draw = time => {
-      const w = width / devicePixelRatio, h = height / devicePixelRatio;
-      ctx.clearRect(0,0,w,h);
-      const coords = points.map(p => ({ x: p.x*w + Math.sin(time*.00025+p.phase)*12, y: p.y*h + Math.cos(time*.0002+p.phase)*12 }));
-      coords.forEach((p,i) => {
-        coords.slice(i+1).forEach(q => { const d = Math.hypot(p.x-q.x,p.y-q.y); if (d < 145) { ctx.strokeStyle = "rgba(79,222,190," + (1-d/145)*.22 + ")"; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); } });
-        ctx.fillStyle = "rgba(143,238,221,.7)"; ctx.beginPath(); ctx.arc(p.x,p.y,points[i].radius,0,Math.PI*2); ctx.fill();
-      });
-      if (!reducedMotion) frame = requestAnimationFrame(draw);
-    };
-    resize(); draw(0); if (!reducedMotion) frame = requestAnimationFrame(draw);
-    addEventListener("resize", resize, { passive: true });
-    document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(frame); else if (!reducedMotion) frame = requestAnimationFrame(draw); });
-  }
-  getContent().catch(error => {
+  // NeuralNetwork3D is mounted by js/neural-network.js using the same Three.js engine as Render.
+getContent().catch(error => {
     $("#sync-status").textContent = "No se pudo cargar el catálogo. Revisá la conexión.";
     console.error("[Borealis] Error de contenido:", error);
   });
