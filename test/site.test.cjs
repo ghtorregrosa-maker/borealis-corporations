@@ -41,7 +41,7 @@ check("Ruta Estelar details include all three weapons and Pip skills", ["Dispers
 check("Contact form opens the real Render form instead of simulating a send", html.includes('id="contact-quote" href="https://borealis-corporation.onrender.com/#contacto"'));
 check("WhatsApp is shown as a chat link without displaying its number", html.includes('id="whatsapp-link" href="https://wa.me/5491122546644" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>'));
 
-check("Post-deploy responsive browser workflow and test are present", fs.existsSync(path.join(root, ".github/workflows/pages-responsive.yml")) && fs.existsSync(path.join(root, "test/responsive.browser.cjs")));
+check("Post-deploy responsive and scenic browser workflows are present", fs.existsSync(path.join(root, ".github/workflows/pages-responsive.yml")) && fs.existsSync(path.join(root, "test/responsive.browser.cjs")) && fs.existsSync(path.join(root, "test/scenery.browser.cjs")));
 
 check("Ruta Estelar uses random viewport-wide flybys instead of orbital motion", html.includes("js/stellar-flyby.js") && flybySource.includes("Math.random") && flybySource.includes(".animate("));
 
@@ -56,6 +56,22 @@ check("Flyby layer is decorative and cannot intercept clicks", /pointer-events:\
 check("Foreground content is layered above the moving ships", /z-index:\s*4/.test(visualRefreshCss) && /z-index:\s*5/.test(visualRefreshCss));
 check("Legacy orbital chamber is hidden but its three vector ship assets remain available", /\.stellar-stage\s*\{[^}]*display:\s*none/s.test(visualRefreshCss) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
 check("Flybys respect reduced-motion preferences", /prefers-reduced-motion/.test(flybySource) && /prefers-reduced-motion: reduce/.test(visualRefreshCss));
+
+const scenerySource = fs.readFileSync(path.join(root, "js/stellar-scenery.js"), "utf8");
+const worldAssets = Array.from({ length: 5 }, (_, i) => path.join(root, "assets/stellar/worlds", "world-" + String(i + 1).padStart(2, "0") + ".png"));
+const planetAssets = Array.from({ length: 6 }, (_, i) => path.join(root, "assets/stellar/planets", "planet-" + String(i + 1).padStart(2, "0") + ".png"));
+check("World scenery starts immediately after the hero and before services", html.indexOf('id="inicio"') < html.indexOf('id="stellar-scenery"') && html.indexOf('id="stellar-scenery"') < html.indexOf('id="servicios"'));
+check("Scenery is decorative and has two crossfade frames", html.includes('id="stellar-scenery" aria-hidden="true"') && (html.match(/data-scenery-frame=/g) || []).length === 2);
+check("All five Ruta Estelar world backgrounds were imported", worldAssets.every(file => fs.existsSync(file)));
+check("All six individual planets from Ruta Estelar were imported", planetAssets.every(file => fs.existsSync(file)));
+check("Scenery progression follows the real page sections", ["servicios","tecnologia","apps","websites","proyectos","ruta-estelar","musica","contacto"].every(id => scenerySource.includes('["' + id + '"')) && scenerySource.includes("showScene(sceneIndex)"));
+check("Scenery respects the hero boundary and follows scroll without timers", scenerySource.includes("hero.getBoundingClientRect().bottom") && scenerySource.includes('addEventListener("scroll"') && !/setInterval|setTimeout/.test(scenerySource));
+check("Scenery and its images cannot intercept clicks", /#stellar-scenery\s*\{[^}]*pointer-events:\s*none/s.test(visualRefreshCss) && /aria-hidden="true"/.test(html));
+check("Foreground sections remain above the scenic layer", /#stellar-scenery\s*\{[^}]*z-index:\s*1/s.test(visualRefreshCss) && /#main > section:not\(\.hero\)\s*\{[^}]*z-index:\s*2/s.test(visualRefreshCss));
+check("Lower sections use translucent surfaces to reveal the backgrounds", /linear-gradient\(180deg, rgba\(8,15,24,.78\), rgba\(7,13,21,.84\)\)/.test(visualRefreshCss) && /rgba\(4,8,14,.88\)/.test(visualRefreshCss));
+check("Scenery entry respects reduced motion", /prefers-reduced-motion: reduce/.test(visualRefreshCss) && /prefers-reduced-motion/.test(scenerySource));
+check("Post-deploy browser workflow executes the scenery sequence test", fs.readFileSync(path.join(root, ".github/workflows/pages-responsive.yml"), "utf8").includes("node test/scenery.browser.cjs"));
+
 
 
 console.log("PASS " + checks.length + " checks");

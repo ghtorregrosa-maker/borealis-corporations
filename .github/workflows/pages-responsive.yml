@@ -29,3 +29,5 @@ jobs:
         run: npx playwright install chromium
       - name: Test published mobile and desktop layouts
         run: node test/responsive.browser.cjs
+      - name: Test published evolving Ruta Estelar scenery
+        run: node test/scenery.browser.cjs

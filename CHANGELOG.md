@@ -35,3 +35,11 @@
 - Site CI PASS: 35 checks estáticos y 19 runtime.
 - Pages deploy PASS y Playwright post-deploy PASS: 375×812 y 1440×900, neural WebGL activo, cero overflow y cero errores JavaScript.
 - Commit publicado: `9211eb84c61b07b82adc87757cc1e99ffddadcee`.
+
+## 2026-12-01 — Escenarios evolutivos de Ruta Estelar
+
+- Importados cinco fondos ambientales desde `Ruta_Estelar_Image_Kit/fondos_escenarios.png` y separados en recursos optimizados por mundo.
+- Importados los seis planetas individuales del kit, sin usar las láminas con carteles como imágenes de fondo.
+- Añadida una capa fija que se activa al salir del hero y evoluciona según la sección visible: Servicios → Tecnología → Apps → Sitios → Proyectos → Ruta Estelar.
+- Los fondos y planetas se mezclan en segundo plano con dos capas de fundido cruzado; textos y tarjetas quedan por encima.
+- Añadidas pruebas browser para carga de imágenes, cambio de planeta, capas, clics, responsive y movimiento reducido.
