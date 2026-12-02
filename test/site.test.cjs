@@ -42,11 +42,12 @@ check("Post-deploy responsive browser workflow and test are present", fs.existsS
 
 check("Ruta Estelar orbital speeds are independent (22s, 16s, 12s)", /\.stellar-orbit\{[^}]*animation:spin 22s/.test(css) && /\.orbit-middle\{[^}]*animation-duration:16s/.test(css) && /\.orbit-inner\{[^}]*animation-duration:12s/.test(css));
 
-check("Render neural uses the same pinned Three.js engine", fs.existsSync(path.join(root, "js/neural-network.js")) && /three@0\\.186\\.1/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")));
-check("Render neural geometry and lighting are present", /IcosahedronGeometry\\(0\\.78, 4\\)/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")) && /MeshPhysicalMaterial/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")) && /PointLight/.test(fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8")));
+const neuralSource = fs.readFileSync(path.join(root, "js/neural-network.js"), "utf8");
+check("Render neural uses the same pinned Three.js engine", fs.existsSync(path.join(root, "js/neural-network.js")) && neuralSource.includes("three@0.186.1"));
+check("Render neural geometry and lighting are present", neuralSource.includes("new THREE.IcosahedronGeometry(0.78, 4)") && neuralSource.includes("MeshPhysicalMaterial") && neuralSource.includes("PointLight"));
 check("Six Render capability panels sit around the neural core", (html.match(/class="neural-service service-/g) || []).length === 6);
 check("Legacy 2D neural canvas is removed", !/getContext\(["']2d["']\)/.test(js));
-check("Premium visual design system loads after base styles", /css\\/visual-refresh\\.css/.test(html));
+check("Premium visual design system loads after base styles", html.includes("css/visual-refresh.css"));
 check("Three spacecraft use dedicated detailed SVG silhouettes", ["ship-cyan","ship-violet","ship-gold"].every(name => new RegExp('class="' + name + '"><svg').test(html)) && (html.match(/<svg viewBox="0 0 120 120"/g) || []).length === 3);
 
 console.log("PASS " + checks.length + " checks");
