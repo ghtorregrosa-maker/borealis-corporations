@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Demostración de Borealis Kiosk AI: catálogo, pedidos e inventario para kioscos.">
+  <title>Borealis Kiosk AI — Demo comercial</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Borealis Kiosk AI inicio">
+      <span class="brand-mark">B</span>
+      <span><strong>BOREALIS</strong><small>KIOSK AI</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="demo-pill">ENTORNO DEMO</span>
+      <button class="button button-quiet" id="admin-toggle" type="button">Panel del comercio</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ATENCIÓN Y PEDIDOS INTELIGENTES</p>
+        <h1>Tu kiosco, <span>siempre listo.</span></h1>
+        <p class="hero-copy">Tus clientes consultan productos, ven precios actualizados y preparan su pedido sin esperar.</p>
+        <div class="hero-points"><span>● Catálogo</span><span>● Stock</span><span>● Pedidos</span></div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">K<span>AI</span></div><i class="orbit-dot dot-one"></i><i class="orbit-dot dot-two"></i></div>
+    </section>
+
+    <section class="notice" id="demo-notice">
+      <strong>Demostración interactiva</strong>
+      <span>Los productos, pedidos y cambios se guardan únicamente en este navegador. No se conecta a WhatsApp ni a un inventario real.</span>
+    </section>
+
+    <section class="store-layout" id="store-view">
+      <div class="catalog">
+        <div class="section-heading">
+          <div><p class="eyebrow">CATÁLOGO DEL COMERCIO</p><h2>¿Qué necesitás?</h2></div>
+          <span class="stock-live"><i></i> Stock de demostración</span>
+        </div>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar gaseosa, alfajor, snacks..." autocomplete="off"><kbd>BUSCAR</kbd></label>
+        <div class="filters" id="filters" aria-label="Filtrar por categoría"></div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-products" hidden>No encontramos productos con esa búsqueda.</p>
+      </div>
+
+      <aside class="cart-panel">
+        <div class="cart-heading"><div><p class="eyebrow">TU COMPRA</p><h2>Mi pedido</h2></div><span class="cart-count" id="cart-count">0</span></div>
+        <div class="cart-items" id="cart-items"><div class="cart-empty"><span>＋</span><strong>Tu pedido está vacío</strong><small>Agregá productos para comenzar.</small></div></div>
+        <div class="cart-summary"><div><span>Subtotal</span><strong id="cart-total">$ 0</strong></div><button class="button button-primary button-wide" id="checkout-open" type="button" disabled>Continuar pedido <span>→</span></button><small>El pedido se confirma después de validar el stock.</small></div>
+      </aside>
+    </section>
+
+    <section class="admin-view" id="admin-view" hidden>
+      <div class="section-heading admin-title">
+        <div><p class="eyebrow">OPERACIÓN DEL COMERCIO</p><h2>Panel de administración</h2><p class="muted">Controlá productos, precios, existencias y pedidos.</p></div>
+        <button class="button button-primary" id="add-product-open" type="button">＋ Agregar producto</button>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="admin-card">
+        <div class="admin-card-heading"><div><p class="eyebrow">INVENTARIO</p><h3>Productos y existencias</h3></div><button class="button button-quiet button-small" id="reset-demo" type="button">Restablecer demo</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-heading"><div><p class="eyebrow">VENTAS</p><h3>Pedidos recibidos</h3></div><span class="muted" id="orders-caption">0 pedidos</span></div>
+        <div class="orders-list" id="orders-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="checkout-modal">
+    <form id="checkout-form" class="modal-card">
+      <button class="modal-close" type="button" data-close="checkout-modal" aria-label="Cerrar">×</button>
+      <p class="eyebrow">ÚLTIMO PASO</p><h2>Datos del pedido</h2>
+      <label>Nombre<input name="customer" required maxlength="70" placeholder="Tu nombre"></label>
+      <label>WhatsApp / teléfono<input name="phone" required inputmode="tel" maxlength="30" placeholder="Ej. 11 5555 5555"></label>
+      <label>¿Cómo lo recibís?<select name="fulfillment"><option value="Retiro por el local">Retiro por el local</option><option value="Envío a domicilio">Envío a domicilio</option></select></label>
+      <label class="address-field" hidden>Dirección de entrega<input name="address" maxlength="140" placeholder="Calle, número y localidad"></label>
+      <div class="modal-total"><span>Total del pedido</span><strong id="checkout-total">$ 0</strong></div>
+      <button class="button button-primary button-wide" type="submit">Confirmar pedido</button>
+      <p class="form-hint">Demo: no se envía ningún mensaje ni se realiza un cobro.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="product-modal">
+    <form id="product-form" class="modal-card">
+      <button class="modal-close" type="button" data-close="product-modal" aria-label="Cerrar">×</button>
+      <p class="eyebrow">INVENTARIO</p><h2 id="product-modal-title">Agregar producto</h2>
+      <input type="hidden" name="id">
+      <label>Nombre<input name="name" required maxlength="80" placeholder="Ej. Alfajor triple"></label>
+      <label>Categoría<select name="category" required><option>Bebidas</option><option>Almacén</option><option>Golosinas</option><option>Snacks</option><option>Lácteos</option><option>Otros</option></select></label>
+      <div class="form-row"><label>Precio (ARS)<input name="price" type="number" required min="1" step="1"></label><label>Existencias<input name="stock" type="number" required min="0" step="1"></label></div>
+      <button class="button button-primary button-wide" type="submit">Guardar producto</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer><span>BOREALIS CORPORATIONS</span><span>Soluciones digitales para comercios</span></footer>
+</body>
+</html>
