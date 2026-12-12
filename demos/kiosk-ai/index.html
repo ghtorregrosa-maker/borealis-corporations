@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Demostración de Borealis Kiosk AI: catálogo, pedidos e inventario para kioscos.">
+  <meta name="description" content="Demostración de Borealis Kiosk AI: catálogo, panchería, pedidos e inventario para kioscos.">
   <title>Borealis Kiosk AI — Demo comercial</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -26,45 +26,59 @@
       <div>
         <p class="eyebrow">ATENCIÓN Y PEDIDOS INTELIGENTES</p>
         <h1>Tu kiosco, <span>siempre listo.</span></h1>
-        <p class="hero-copy">Tus clientes consultan productos, ven precios actualizados y preparan su pedido sin esperar.</p>
-        <div class="hero-points"><span>● Catálogo</span><span>● Stock</span><span>● Pedidos</span></div>
+        <p class="hero-copy">Tus clientes consultan productos, personalizan su comida y preparan su pedido sin esperar.</p>
+        <div class="hero-points"><span>● Catálogo</span><span>● Panchería</span><span>● Pedidos</span></div>
       </div>
       <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">K<span>AI</span></div><i class="orbit-dot dot-one"></i><i class="orbit-dot dot-two"></i></div>
     </section>
 
     <section class="notice" id="demo-notice">
       <strong>Demostración interactiva</strong>
-      <span>Los productos, pedidos y cambios se guardan únicamente en este navegador. No se conecta a WhatsApp ni a un inventario real.</span>
+      <span>Los productos, imágenes, pedidos y cambios se guardan únicamente en este navegador. No se conecta a WhatsApp ni a un inventario real.</span>
     </section>
 
     <section class="store-layout" id="store-view">
       <div class="catalog">
         <div class="section-heading">
-          <div><p class="eyebrow">CATÁLOGO DEL COMERCIO</p><h2>¿Qué necesitás?</h2></div>
+          <div><p class="eyebrow">CATÁLOGO DEL COMERCIO</p><h2>Kiosco</h2></div>
           <span class="stock-live"><i></i> Stock de demostración</span>
         </div>
-        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar gaseosa, alfajor, snacks..." autocomplete="off"><kbd>BUSCAR</kbd></label>
-        <div class="filters" id="filters" aria-label="Filtrar por categoría"></div>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar bebidas, golosinas, snacks..." autocomplete="off"><kbd>BUSCAR</kbd></label>
+        <div class="filters" id="filters" aria-label="Filtrar productos del kiosco"></div>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
         <p class="empty-state" id="empty-products" hidden>No encontramos productos con esa búsqueda.</p>
       </div>
 
+      <section class="food-column" aria-labelledby="food-heading">
+        <div class="food-column-heading">
+          <div><p class="eyebrow">COCINA Y COMIDA AL MOMENTO</p><h2 id="food-heading">Panchería</h2><p>Elegí tu comida y personalizala.</p></div>
+          <span class="food-badge">MENÚ</span>
+        </div>
+        <label class="searchbox food-search"><span aria-hidden="true">⌕</span><input id="food-search" type="search" placeholder="Hamburguesas, panchos..." autocomplete="off"></label>
+        <div class="food-list" id="food-list" aria-live="polite"></div>
+        <p class="empty-state" id="empty-foods" hidden>El local todavía no cargó comidas o no hay resultados.</p>
+      </section>
+
       <aside class="cart-panel">
         <div class="cart-heading"><div><p class="eyebrow">TU COMPRA</p><h2>Mi pedido</h2></div><span class="cart-count" id="cart-count">0</span></div>
         <div class="cart-items" id="cart-items"><div class="cart-empty"><span>＋</span><strong>Tu pedido está vacío</strong><small>Agregá productos para comenzar.</small></div></div>
-        <div class="cart-summary"><div><span>Subtotal</span><strong id="cart-total">$ 0</strong></div><button class="button button-primary button-wide" id="checkout-open" type="button" disabled>Continuar pedido <span>→</span></button><small>El pedido se confirma después de validar el stock.</small></div>
+        <div class="cart-summary"><div><span>Total</span><strong id="cart-total">$ 0</strong></div><button class="button button-primary button-wide" id="checkout-open" type="button" disabled>Continuar pedido <span>→</span></button><small>El stock se valida nuevamente al confirmar.</small></div>
       </aside>
     </section>
 
     <section class="admin-view" id="admin-view" hidden>
       <div class="section-heading admin-title">
-        <div><p class="eyebrow">OPERACIÓN DEL COMERCIO</p><h2>Panel de administración</h2><p class="muted">Controlá productos, precios, existencias y pedidos.</p></div>
-        <button class="button button-primary" id="add-product-open" type="button">＋ Agregar producto</button>
+        <div><p class="eyebrow">OPERACIÓN DEL COMERCIO</p><h2>Panel de administración</h2><p class="muted">Gestioná catálogo, comida, imágenes, precios, existencias y pedidos.</p></div>
+        <div class="admin-actions"><button class="button button-quiet" id="add-food-open" type="button">＋ Agregar comida</button><button class="button button-primary" id="add-product-open" type="button">＋ Agregar producto</button></div>
       </div>
       <div class="stats-grid" id="stats-grid"></div>
       <div class="admin-card">
-        <div class="admin-card-heading"><div><p class="eyebrow">INVENTARIO</p><h3>Productos y existencias</h3></div><button class="button button-quiet button-small" id="reset-demo" type="button">Restablecer demo</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+        <div class="admin-card-heading"><div><p class="eyebrow">INVENTARIO</p><h3>Productos del kiosco</h3></div><button class="button button-quiet button-small" id="reset-demo" type="button">Restablecer demo</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-heading"><div><p class="eyebrow">PANCHERÍA</p><h3>Menú de comidas</h3><p class="muted">Cargá fotos, precios, ingredientes y aderezos disponibles.</p></div><button class="button button-primary button-small" id="admin-add-food" type="button">＋ Nueva comida</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Comida</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="food-inventory-body"></tbody></table></div>
       </div>
       <div class="admin-card">
         <div class="admin-card-heading"><div><p class="eyebrow">VENTAS</p><h3>Pedidos recibidos</h3></div><span class="muted" id="orders-caption">0 pedidos</span></div>
@@ -87,15 +101,28 @@
     </form>
   </dialog>
 
-  <dialog class="modal" id="product-modal">
+  <dialog class="modal product-modal" id="product-modal">
     <form id="product-form" class="modal-card">
       <button class="modal-close" type="button" data-close="product-modal" aria-label="Cerrar">×</button>
-      <p class="eyebrow">INVENTARIO</p><h2 id="product-modal-title">Agregar producto</h2>
+      <p class="eyebrow">CATÁLOGO DEL COMERCIO</p><h2 id="product-modal-title">Agregar producto</h2>
       <input type="hidden" name="id">
-      <label>Nombre<input name="name" required maxlength="80" placeholder="Ej. Alfajor triple"></label>
-      <label>Categoría<select name="category" required><option>Bebidas</option><option>Almacén</option><option>Golosinas</option><option>Snacks</option><option>Lácteos</option><option>Otros</option></select></label>
-      <div class="form-row"><label>Precio (ARS)<input name="price" type="number" required min="1" step="1"></label><label>Existencias<input name="stock" type="number" required min="0" step="1"></label></div>
-      <button class="button button-primary button-wide" type="submit">Guardar producto</button>
+      <label>Nombre del producto<input name="name" required maxlength="80" placeholder="Ej. Alfajor triple"></label>
+      <div class="form-row">
+        <label>Tipo<select name="kind" id="product-kind"><option value="kiosk">Kiosco</option><option value="food">Panchería / Comidas</option></select></label>
+        <label id="kiosk-category-wrap">Categoría<select name="category" id="product-category"><option>Bebidas</option><option>Almacén</option><option>Golosinas</option><option>Snacks</option><option>Lácteos</option><option>Otros</option></select></label>
+        <label id="food-category-wrap" hidden>Tipo de comida<select name="foodCategory" id="food-category"><option>Hamburguesas</option><option>Panchos</option><option>Lomitos</option><option>Minutas</option><option>Papas fritas</option><option>Sandwiches</option><option>Otros</option></select></label>
+      </div>
+      <div class="form-row"><label>Precio (ARS)<input name="price" type="number" required min="1" step="1"></label><label>Unidades disponibles<input name="stock" type="number" required min="0" step="1"></label></div>
+      <div id="food-fields" hidden>
+        <label>Descripción<input name="description" maxlength="180" placeholder="Ej. Doble medallón, queso y panceta"></label>
+        <label>Foto del producto<input name="image" id="food-image" type="file" accept="image/png,image/jpeg,image/webp"><small class="field-help">JPG, PNG o WEBP. La imagen se optimiza para la demo.</small></label>
+        <img id="image-preview" class="image-preview" alt="Vista previa del producto" hidden>
+        <label>Ingredientes incluidos por defecto <small class="field-help">Separalos con comas. El cliente podrá quitar cualquiera.</small><textarea name="ingredients" rows="2" placeholder="Pan, medallón, lechuga, tomate"></textarea></label>
+        <label>Aderezos disponibles <small class="field-help">Separalos con comas. El cliente podrá agregar los que quiera.</small><textarea name="sauces" rows="2" placeholder="Mayonesa, ketchup, mostaza, salsa golf"></textarea></label>
+        <label>Extras con precio adicional <small class="field-help">Uno por línea: nombre:precio. Ejemplo: Huevo:600</small><textarea name="extras" rows="3" placeholder="Queso extra:700&#10;Panceta:900"></textarea></label>
+      </div>
+      <button class="button button-primary button-wide" type="submit">Guardar en el catálogo</button>
+      <p class="form-hint">Las modificaciones de esta versión demo se guardan en este navegador.</p>
     </form>
   </dialog>
 
